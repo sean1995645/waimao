@@ -1,4 +1,3 @@
-import { applyPageContent } from '@/lib/erp-content';
 import { articles, articleCategories, categories, odmCases, products, services, solutions } from './catalog';
 
 export type PageKind =
@@ -212,5 +211,3 @@ export const pages: PageRecord[] = [
     'Browse the complete page structure of the Heatnexis smart thermostat and heating control website.',
   ),
 ];
-
-applyPageContent(pages);

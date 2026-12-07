@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "WATCHPACK_POLLING=true next dev --webpack --hostname 0.0.0.0",
-    "build": "node scripts/sync-erp-content.mjs && next build --webpack",
+    "build": "next build --webpack",
     "start": "node scripts/serve-out.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
