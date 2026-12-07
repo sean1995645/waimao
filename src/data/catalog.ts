@@ -1,3 +1,4 @@
+import { applyProductContent, applyArticleContent } from '@/lib/erp-content';
 import type {
   ArticleRecord,
   DownloadItem,
@@ -1125,3 +1126,6 @@ export const navigation: NavItem[] = [
     ],
   },
 ];
+
+applyProductContent(products);
+applyArticleContent(articles);
