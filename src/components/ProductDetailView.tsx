@@ -6,12 +6,14 @@ import {
   CalendarClock,
   Check,
   ChevronRight,
+  Copy,
   Download,
   GitCompareArrows,
   Lock,
   MessageSquare,
   Mic,
   Plus,
+  Printer,
   ShieldCheck,
   Smartphone,
   Snowflake,
@@ -40,7 +42,7 @@ export function ProductGallery({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const views = ['Front', 'Back', 'Dimensions', 'Wiring'];
-  const currentImg = images[viewIndex] || images[0] || '/images/products/prod-white-1.png';
+  const currentImg = images[viewIndex] || images[0] || '/images/products/prod-white-1.jpg';
 
   return (
     <div className="gallery">
@@ -54,7 +56,7 @@ export function ProductGallery({
       >
         <div className="gallery-main-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={currentImg} alt={`${name} — ${views[viewIndex]}`} className="img-contain" />
+          <img src={currentImg} alt={`${name} — ${views[viewIndex]}`} className="img-cover" />
         </div>
         <span className="sr-only">{['PRODUCT IMAGE', 'REAR VIEW', 'DIMENSION DRAWING', 'WIRING DIAGRAM'][viewIndex]}</span>
         <span className="zoom-icon" aria-hidden="true">
@@ -70,7 +72,11 @@ export function ProductGallery({
             aria-pressed={viewIndex === idx}
             onClick={() => setViewIndex(idx)}
           >
-            {view}
+            <span className="thumb-preview" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={images[idx] || currentImg} alt="" className="img-cover" />
+            </span>
+            <span>{view}</span>
           </button>
         ))}
       </div>
@@ -162,6 +168,7 @@ export function ProductDownload({ productName }: { productName?: string }) {
 
 export function ProductDetailView({ product }: { product: ProductRecord }) {
   const [activeTab, setActiveTab] = useState<'Overview' | 'Specifications' | 'Downloads'>('Overview');
+  const [linkCopied, setLinkCopied] = useState(false);
   const tabs: ('Overview' | 'Specifications' | 'Downloads')[] = ['Overview', 'Specifications', 'Downloads'];
   const related = products.filter((x) => x.slug !== product.slug).slice(0, 3);
   const { isShortlisted, isCompared, toggleShortlist, toggleCompare } = useB2BShortlist();
@@ -254,8 +261,34 @@ export function ProductDetailView({ product }: { product: ProductRecord }) {
                   className="text-link"
                 >
                   <MessageSquare size={15} aria-hidden="true" />
-                  <span>Instant WhatsApp Consult with Engineering Desk ({site.contact.whatsapp})</span>
+                  <span>Instant WhatsApp Consult ({site.contact.whatsapp})</span>
                 </a>
+                <div className="product-utility-actions">
+                  <button
+                    type="button"
+                    className="card-chip-btn"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(window.location.href);
+                        setLinkCopied(true);
+                        window.setTimeout(() => setLinkCopied(false), 2500);
+                      } catch {
+                        setLinkCopied(false);
+                      }
+                    }}
+                  >
+                    {linkCopied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                    <span>{linkCopied ? 'Link Copied' : 'Copy Model Link'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="card-chip-btn"
+                    onClick={() => window.print()}
+                  >
+                    <Printer size={14} aria-hidden="true" />
+                    <span>Print / Save Spec PDF</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -354,8 +387,8 @@ export function ProductDetailView({ product }: { product: ProductRecord }) {
                       <div className="setup-step-card" key={num}>
                         <span className="setup-step-num">{num}</span>
                         <div>
-                          <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>{heading}</h3>
-                          <p style={{ margin: 0, fontSize: 13.5 }}>{text}</p>
+                          <h3 className="setup-step-title">{heading}</h3>
+                          <p className="setup-step-desc">{text}</p>
                         </div>
                       </div>
                     ))}

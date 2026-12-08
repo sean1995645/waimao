@@ -33,7 +33,7 @@ export function SolutionsIndexView() {
             <div className={`solution-alt-row ${idx % 2 === 1 ? 'is-reversed' : ''}`} key={sol.slug}>
               <Link href={`/solutions/${sol.slug}`} className="solution-alt-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={sol.image} alt={sol.name} className="img-cover" loading="lazy" />
+                <img src={sol.image} alt={sol.name} className="img-cover" decoding="async" />
               </Link>
               <div className="solution-alt-copy">
                 <SolutionIcon icon={sol.icon} />

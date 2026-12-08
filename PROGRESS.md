@@ -107,6 +107,25 @@ The BEOK Controls B2B smart thermostat website has been rebuilt from the ground 
 - Wired background videos across Homepage Hero slides (`src/data/catalog.ts`), Homepage Company Introduction factory band (`HomeSections.tsx`), and all Inner Page Hero Banners (`HeroBanner.tsx`), and upgraded `scripts/serve-out.mjs` with `video/mp4` MIME + HTTP `206 Partial Content` byte-range streaming.
 - Verified `pnpm typecheck` (0 errors), `pnpm lint` (0 warnings), `pnpm build` (`88/88` outputs with `out/videos/bg/*.mp4`), live HTTP `206` Range responses, and **36 / 36 Playwright E2E + HTTP tests** across `desktop`, `tablet`, and `mobile`.
 
+## Typography System, Image Overhaul & Global B2B Conversion Optimization
+- **Self-Hosted Web Fonts & Modular Typography (`src/app/layout.tsx`, `src/styles/{tokens,typography,globals}.css`)**:
+  - Configured `Plus_Jakarta_Sans` (`--font-jakarta`), `Inter` (`--font-inter`), and `JetBrains_Mono` (`--font-jetbrains`) via `next/font/google`, bundled cleanly into `17` self-hosted `.woff2` font files in `out/_next/static/media/`.
+  - Enforced modular type scale (`--text-base: 16px`, `--text-prose: 17px`, strict `--text-xs: 12px` minimum floor across every component and stylesheet), `font-variant-numeric: tabular-nums` on SKUs/counts/specs, and `16px` mobile inputs below `768px`.
+- **Brand Contrast Logo & Complete Image Pipeline Cleanup (`public/images/`, `Header.tsx`, `Footer.tsx`, `catalog.ts`)**:
+  - Built dark-background light logo `public/images/brand/heatnexis-logo-light.png` (vivid crimson emblem + crisp `#FFFFFF` wordmark) displayed on dark desktop header (`>=992px`) & dark footer, automatically switching to `heatnexis-logo.png` on `<992px` white mobile header via CSS.
+  - Replaced blurry/off-tone product cutouts, green-screen ODM placeholders (`services/odm-1..12.jpg`), competitor-banner `/about/join-us` photos (`factory/join-1.jpg`, `join-2.jpg`), signage-heavy `factory/about-building.jpg`, split solution collages (`solutions/{underfloor,commercial,boiler}.jpg`), harsh white-box blog cards (`blog/art-4,5,6,8.jpg`), and white-letterboxed `support/vid-6.jpg` across uniform `1200×900` `#F1F3F6` porcelain studio frames (`99/99` assets verified).
+- **Layout, Framing & Lazy-Load Fixes**:
+  - Removed `loading="lazy"` across site image grids so below-the-fold product cards, ODM showcases, and Footer QR load reliably without blank frames; updated product cards/gallery to `4:3` `img-cover` framing; fixed `/about` `.about-inline-stats` horizontal overflow; removed cliché backdrop behind Contact `#inquiry`; added `data-sourcing-bar="open"` awareness so `.aside-module` clears `.b2b-sourcing-bar` without collision (`3px` clearance, `overlaps: false`); and removed redundant `flex: none` at `<=991px` on `a.iservice-card` (`src/styles/globals.css`) so Card 0 (`Smart Home Integration`) never collapses during viewport transitions.
+- **Global B2B Foreign-Trade UX Upgrades (`ProductsCatalog.tsx`, `B2BSections.tsx`, `ProductDetailView.tsx`)**:
+  - Added scannable `capabilities` pills on `ProductCard` and a **Protocol** filter bar (`All Protocols`, `WiFi / App`, `RF Wireless`, `Zigbee / Hub`, `Modbus / BMS`) with word-boundary matching alongside Form-Factor chips.
+  - Added `<B2BSourcingWorkflow />` (4-Step Export Execution Pipeline + Regional Standard Fitment bar) on the Homepage, concise `HeroSlide.subtitle` lines, 4 visual thumbnail previews (`Front`, `Back`, `Dimensions`, `Wiring`), **Copy Model Link**, **Print / Save Spec PDF** (`window.print()`), and `@media print` stylesheet rules.
+- **Verification**:
+  - `pnpm typecheck`: 0 errors.
+  - `pnpm lint`: 0 warnings.
+  - `pnpm build`: **88 / 88** static pages built cleanly (`next build --webpack`).
+  - `pnpm test` (`tests/site.spec.ts` & `tests/http.spec.ts`): **42 / 42 passed** (`desktop` 1440×900, `tablet` 768×1024, `mobile` 390×844), verifying typography floor (`>=16px` body, zero visible sub-12px text), full-page image readiness, adaptive Header logo, `/about` stats bounds, Protocol filters, `4` visual gallery thumbnails, hero videos, and HTTP `503` inquiry draft truthfulness.
+  - Desktop/mobile geometry & visual inspection (`reference/comparison/b2b-opt/`): confirmed **0** nav-wrapping/horizontal-overflow issues across `1440×900`, `1280×800`, `1024×768`, **12 / 12** Mega Menu dropdown checks (`clipLeft: false`, `clipRight: false`), zero `.b2b-sourcing-bar` vs `.aside-module` overlap, and visually verified full-page screenshots across 10 desktop + 3 mobile routes.
+
 ## Active Local Server & Remaining External Blockers
 - Scoped Git commits created on branch `prod`, preserving all unrelated deletions outside the new implementation scope.
 - Fresh production server live on `http://localhost:3000/`.

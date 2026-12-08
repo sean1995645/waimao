@@ -134,9 +134,18 @@ export function Header() {
           <Link className="brand" href="/" aria-label="Heatnexis home" onClick={closeNavigation}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/brand/heatnexis-logo.png"
+              src="/images/brand/heatnexis-logo-light.png"
               alt="Heatnexis"
-              className="brand-logo-img"
+              className="brand-logo-img brand-logo-dark-bg"
+              width={138}
+              height={38}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/brand/heatnexis-logo.png"
+              alt=""
+              aria-hidden="true"
+              className="brand-logo-img brand-logo-light-bg"
               width={138}
               height={38}
             />
@@ -264,13 +273,13 @@ export function Header() {
                           </span>
                           <p className="mega-preview-title">{previewProduct.name}</p>
                           <p className="mega-preview-desc">{previewProduct.highlights.join(' · ')}</p>
-                          <div className="mega-preview-visual" style={{ padding: 10 }}>
+                          <div className="mega-preview-visual" style={{ padding: 0 }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={previewProduct.image}
                               alt={previewProduct.name}
-                              className="img-contain"
-                              loading="lazy"
+                              className="img-cover"
+                              decoding="async"
                             />
                           </div>
                         </div>
@@ -326,7 +335,7 @@ export function Header() {
                               }
                               alt={selectedChild?.name || item.name}
                               className="img-cover"
-                              loading="lazy"
+                              decoding="async"
                             />
                           </div>
                         </div>

@@ -47,6 +47,7 @@ export function HomeHeroBanner() {
         <div className="home-banner-copy">
           <p className="home-banner-eyebrow">{slide.eyebrow}</p>
           <h1>{slide.headline}</h1>
+          {slide.subtitle && <p className="home-banner-subtitle">{slide.subtitle}</p>}
           <div className="home-banner-actions">
             <Link href={slide.ctaHref} className="btn-primary">
               <span>{slide.ctaLabel}</span>
@@ -156,7 +157,7 @@ function resolveInnerBannerMedia(kind: PageRecord['kind']): { poster: string; vi
     case 'solution':
     case 'blog':
     case 'article':
-      return { poster: '/images/solutions/smart-home.jpg', video: '/videos/bg/hero-smart-home.mp4' };
+      return { poster: '/images/hero/slide-1.jpg', video: '/videos/bg/hero-smart-home.mp4' };
     case 'support':
     case 'faq':
     case 'downloads':
@@ -176,7 +177,7 @@ export function HeroBanner({ page }: { page: PageRecord }) {
             <div className="pro-banner-visual">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/products/pro-banner.png"
+                src="/images/products/pro-banner.jpg"
                 alt="Heatnexis Smart Thermostat Lineup"
                 className="img-cover"
               />

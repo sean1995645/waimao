@@ -96,6 +96,123 @@ test('B2B multi-model RFQ shortlist, side-by-side comparison matrix and parametr
   await expect(page.locator('.inquiry-shortlist-chip')).toHaveCount(2);
 });
 
+test('protocol filter, product utility actions, adaptive logo and /about stats layout work', async ({ page, viewport }) => {
+  await page.goto('/');
+  const width = viewport?.width || 1440;
+  if (width >= 992) {
+    const desktopLogo = page.locator('header .brand-logo-dark-bg');
+    await expect(desktopLogo).toBeVisible();
+    await expect(desktopLogo).toHaveAttribute('src', /heatnexis-logo-light\.png$/);
+    expect(await desktopLogo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  } else {
+    const mobileLogo = page.locator('header .brand-logo-light-bg');
+    await expect(mobileLogo).toBeVisible();
+    await expect(mobileLogo).toHaveAttribute('src', /heatnexis-logo\.png$/);
+    expect(await mobileLogo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+
+  await page.goto('/products');
+  await page.getByRole('button', { name: 'RF Wireless', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Modbus / BMS', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Zigbee / Hub', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(page.locator('.product-card')).toHaveCount(20);
+
+  await page.goto(`/products/${products[0].category}/${products[0].slug}`);
+  await expect(page.getByRole('button', { name: 'Copy Model Link', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Print / Save Spec PDF', exact: true })).toBeVisible();
+  const thumbImgs = page.locator('.thumbnails button img');
+  await expect(thumbImgs).toHaveCount(4);
+  await expect
+    .poll(async () =>
+      thumbImgs.evaluateAll((imgs) => imgs.every((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)),
+    )
+    .toBe(true);
+
+  await page.goto('/about');
+  const statsBar = page.locator('.about-inline-stats');
+  await expect(statsBar).toBeVisible();
+  const statsBounds = await statsBar.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left, right: r.right, innerWidth: window.innerWidth };
+  });
+  expect(statsBounds.left).toBeGreaterThanOrEqual(0);
+  expect(statsBounds.right).toBeLessThanOrEqual(statsBounds.innerWidth + 1);
+});
+
+test('typography floor (>=16px body, >=12px visible text) and full-page images load cleanly', async ({ page }) => {
+  const typeRoutes = [
+    '/',
+    '/products',
+    `/products/${products[0].category}/${products[0].slug}`,
+    '/odm',
+    '/about',
+    '/contact',
+  ];
+
+  for (const route of typeRoutes) {
+    await page.goto(route);
+    const bodyFontSize = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
+    expect(bodyFontSize, `${route} body fontSize`).toBeGreaterThanOrEqual(16);
+
+    const tinyTexts = await page.evaluate(() => {
+      const violations: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent || !node.textContent.trim()) continue;
+        const el = node.parentElement;
+        if (!el || el.closest('.sr-only') || el.closest('svg') || el.closest('script, style, noscript')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        const style = getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none') continue;
+        const fs = parseFloat(style.fontSize);
+        if (fs < 11.9) {
+          violations.push(`${fs}px: ${el.tagName}.${el.className} (${node.textContent.trim().slice(0, 30)})`);
+        }
+      }
+      return violations;
+    });
+    expect(tinyTexts, `Sub-12px visible text on ${route}`).toEqual([]);
+  }
+
+  const imageRoutes = [
+    '/',
+    '/products',
+    '/odm',
+    '/solutions',
+    '/blog',
+    '/about',
+    '/about/join-us',
+    '/support/videos',
+    '/contact',
+  ];
+
+  for (const route of imageRoutes) {
+    await page.goto(route);
+    await expect
+      .poll(
+        async () =>
+          page.locator('img').evaluateAll((imgs) => {
+            const visible = imgs.filter((i): i is HTMLImageElement => {
+              if (!(i instanceof HTMLImageElement)) return false;
+              const rect = i.getBoundingClientRect();
+              return rect.width > 0 && rect.height > 0;
+            });
+            return visible
+              .filter((i) => !(i.complete && i.naturalWidth > 0))
+              .map((i) => i.getAttribute('src') || 'unknown');
+          }),
+        { timeout: 10000, message: `Unloaded images on ${route}` },
+      )
+      .toEqual([]);
+  }
+});
+
 test('background videos render across home hero, factory band and inner banners with pause toggle', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.home-banner .bg-video-el')).toHaveAttribute('src', /\/videos\/bg\/.*\.mp4/);

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { articles, categories, products, services, solutions } from '@/data/catalog';
 import type { VisualVariant } from '@/types/content';
-import { B2BCollaborationMatrix, B2BCtaBand } from './B2BSections';
+import { B2BCollaborationMatrix, B2BCtaBand, B2BSourcingWorkflow } from './B2BSections';
 import { BackgroundVideo } from './BackgroundVideo';
 import { HomeHeroBanner } from './HeroBanner';
 import { Container, Reveal, SectionTitle } from './LayoutPrimitives';
@@ -94,7 +94,7 @@ export function HomePageView() {
               >
                 <div className="iservice-card-bg" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={svc.image} alt="" className="img-cover" loading="lazy" />
+                  <img src={svc.image} alt="" className="img-cover" decoding="async" />
                 </div>
                 <div className="iservice-photo-scrim" aria-hidden="true" />
                 <div className="iservice-card-rest">
@@ -173,7 +173,7 @@ export function HomePageView() {
                   src={prod.darkImage}
                   alt={prod.name}
                   className="iproducts-showcase-photo"
-                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="iproducts-showcase-scrim" aria-hidden="true" />
                 <div className="iproducts-showcase-head">
@@ -202,6 +202,9 @@ export function HomePageView() {
       {/* Section 2B: 3-Tier B2B Collaboration Matrix (Wholesale / OEM / ODM) */}
       <B2BCollaborationMatrix />
 
+      {/* Section 2C: Regional Standards & 4-Step Export Sourcing Flow */}
+      <B2BSourcingWorkflow />
+
       {/* Section 3: Applications (content1600 3x2 Visual Overlay Grid) */}
       <section className="section-block" aria-labelledby="home-applications-heading">
         <Reveal>
@@ -224,7 +227,7 @@ export function HomePageView() {
                 >
                   <div className="iapply-card-bg" aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={sol.image} alt="" className="img-cover" loading="lazy" />
+                    <img src={sol.image} alt="" className="img-cover" decoding="async" />
                   </div>
                   <div className="iapply-card-overlay">
                     <h3>{sol.name}</h3>
@@ -324,7 +327,7 @@ export function HomePageView() {
                 >
                   <Link href={`/blog/${art.slug}`} className="article-card-media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={art.image} alt={art.title} className="img-cover" loading="lazy" />
+                    <img src={art.image} alt={art.title} className="img-cover" decoding="async" />
                   </Link>
                   <div className="article-card-body">
                     <span className="article-tag">{art.category}</span>

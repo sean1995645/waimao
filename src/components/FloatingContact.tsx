@@ -21,7 +21,7 @@ export function FloatingContact() {
             Looking for wholesale pricing, sample evaluation, or OEM/ODM thermostat customization? Reach us directly or
             prepare a B2B brief online.
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14, fontSize: 13 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14, fontSize: 14 }}>
             <div>
               <strong>WhatsApp:</strong>{' '}
               <a
@@ -29,14 +29,13 @@ export function FloatingContact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-link"
-                style={{ fontSize: 13 }}
               >
                 +86 173 0176 0334
               </a>
             </div>
             <div>
               <strong>Email:</strong>{' '}
-              <a href="mailto:sean.org.cn@gmail.com" className="text-link" style={{ fontSize: 13 }}>
+              <a href="mailto:sean.org.cn@gmail.com" className="text-link">
                 sean.org.cn@gmail.com
               </a>
             </div>
@@ -61,7 +60,7 @@ export function FloatingContact() {
               height={78}
               style={{ borderRadius: 4, background: '#fff', flexShrink: 0 }}
             />
-            <div style={{ fontSize: 12, lineHeight: 1.5, color: 'var(--color-text-muted)' }}>
+            <div style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--color-text-muted)' }}>
               <strong style={{ display: 'block', color: 'var(--color-title)', marginBottom: 2 }}>
                 Scan WhatsApp QR
               </strong>

@@ -282,6 +282,14 @@ export function B2BShortlistProvider({ children }: { children: ReactNode }) {
 
   const totalActive = shortlistSlugs.length + compareSlugs.length;
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.setAttribute('data-sourcing-bar', totalActive > 0 ? 'open' : 'closed');
+    return () => {
+      document.documentElement.removeAttribute('data-sourcing-bar');
+    };
+  }, [totalActive]);
+
   return (
     <B2BShortlistContext.Provider
       value={{
@@ -390,7 +398,7 @@ export function B2BShortlistProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 className="btn-primary"
-                style={{ minHeight: 38, padding: '8px 16px', fontSize: 13 }}
+                style={{ minHeight: 38, padding: '8px 16px' }}
                 onClick={proceedToRfq}
               >
                 <span>Inquire All ({compareProducts.length})</span>

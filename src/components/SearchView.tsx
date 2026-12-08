@@ -149,7 +149,7 @@ function SearchInner() {
                 <Link href={item.path}>{item.title}</Link>
               </h2>
               <p style={{ margin: '6px 0 10px', color: 'var(--color-text-muted)' }}>{item.description}</p>
-              <Link href={item.path} className="text-link" style={{ fontSize: 13 }}>
+              <Link href={item.path} className="text-link">
                 <span>Open Resource</span>
                 <ChevronRight size={14} aria-hidden="true" />
               </Link>

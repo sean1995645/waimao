@@ -18,12 +18,12 @@ export function Footer() {
             <Link href="/" aria-label="Heatnexis home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/brand/heatnexis-logo.png"
+                src="/images/brand/heatnexis-logo-light.png"
                 alt="Heatnexis"
                 className="footer-logo-img"
-                width={110}
-                height={30}
-                loading="lazy"
+                width={124}
+                height={34}
+                decoding="async"
               />
             </Link>
             <div>
@@ -56,13 +56,13 @@ export function Footer() {
                   alt="Heatnexis WhatsApp QR Code"
                   width={74}
                   height={74}
-                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div>
                 <div>Scan WhatsApp QR</div>
                 <div>+86 173 0176 0334</div>
-                <Link href="/contact" className="text-link" style={{ fontSize: '12px', marginTop: '4px' }}>
+                <Link href="/contact" className="text-link" style={{ marginTop: 4 }}>
                   Request a Quote →
                 </Link>
               </div>

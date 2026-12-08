@@ -96,11 +96,11 @@ export function TailorMadeIndexView() {
               >
                 <div className="product-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ex.image} alt={ex.title} className="img-contain" loading="lazy" />
+                  <img src={ex.image} alt={ex.title} className="img-cover" decoding="async" />
                 </div>
                 <div className="product-card-body">
                   <h3>{ex.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5, color: 'var(--color-text-muted)' }}>{ex.subtitle}</p>
+                  <p className="card-subcopy">{ex.subtitle}</p>
                 </div>
               </Link>
             ))}
@@ -207,23 +207,23 @@ export function TailorMadeIndexView() {
           <div className="bento-advantage-grid">
             <div className="bento-cell bento-main">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/about-building.jpg" alt={advantageTabs[advTab].label} className="img-cover" loading="lazy" />
+              <img src="/images/factory/about-building.jpg" alt={advantageTabs[advTab].label} className="img-cover" decoding="async" />
             </div>
             <div className="bento-cell">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-1.jpg" alt="Hardware engineering line" className="img-cover" loading="lazy" />
+              <img src="/images/factory/env-1.jpg" alt="Hardware engineering line" className="img-cover" decoding="async" />
             </div>
             <div className="bento-cell">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-2.jpg" alt="Reliability testing lab" className="img-cover" loading="lazy" />
+              <img src="/images/factory/env-2.jpg" alt="Reliability testing lab" className="img-cover" decoding="async" />
             </div>
             <div className="bento-cell">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-3.jpg" alt="Assembly workshop" className="img-cover" loading="lazy" />
+              <img src="/images/factory/env-3.jpg" alt="Assembly workshop" className="img-cover" decoding="async" />
             </div>
             <div className="bento-cell">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-4.jpg" alt="Quality inspection facility" className="img-cover" loading="lazy" />
+              <img src="/images/factory/env-4.jpg" alt="Quality inspection facility" className="img-cover" decoding="async" />
             </div>
           </div>
         </Container>
@@ -299,11 +299,11 @@ export function ServiceDetailView({ service }: { service: ServiceRecord }) {
               <Link href={`/odm/${ex.slug}`} className="product-card" key={ex.slug}>
                 <div className="product-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ex.image} alt={ex.title} className="img-contain" loading="lazy" />
+                  <img src={ex.image} alt={ex.title} className="img-cover" decoding="async" />
                 </div>
                 <div className="product-card-body">
                   <h3>{ex.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5, color: 'var(--color-text-muted)' }}>{ex.subtitle}</p>
+                  <p className="card-subcopy">{ex.subtitle}</p>
                 </div>
               </Link>
             ))}
@@ -435,12 +435,12 @@ export function OdmIndexView() {
               <Link href={`/odm/${item.slug}`} key={item.slug} className="product-card">
                 <div className="product-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.title} className="img-contain" loading="lazy" />
+                  <img src={item.image} alt={item.title} className="img-cover" decoding="async" />
                 </div>
                 <div className="product-card-body">
                   <span className="article-tag" style={{ marginBottom: 10 }}>{item.serviceName}</span>
                   <h3>{item.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5, color: 'var(--color-text-muted)' }}>{item.subtitle}</p>
+                  <p className="card-subcopy">{item.subtitle}</p>
                 </div>
               </Link>
             ))}
@@ -475,9 +475,9 @@ export function OdmDetailView({ odmCase }: { odmCase: OdmCaseRecord }) {
               name={odmCase.title}
               images={[
                 odmCase.image,
-                '/images/services/odm-10.png',
-                '/images/services/odm-11.png',
-                '/images/services/odm-12.png',
+                '/images/services/odm-10.jpg',
+                '/images/services/odm-11.jpg',
+                '/images/services/odm-12.jpg',
               ]}
             />
           </div>
@@ -529,11 +529,11 @@ export function OdmDetailView({ odmCase }: { odmCase: OdmCaseRecord }) {
               <Link href={`/odm/${item.slug}`} key={item.slug} className="product-card">
                 <div className="product-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.title} className="img-contain" loading="lazy" />
+                  <img src={item.image} alt={item.title} className="img-cover" decoding="async" />
                 </div>
                 <div className="product-card-body">
                   <h3>{item.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5, color: 'var(--color-text-muted)' }}>{item.subtitle}</p>
+                  <p className="card-subcopy">{item.subtitle}</p>
                 </div>
               </Link>
             ))}

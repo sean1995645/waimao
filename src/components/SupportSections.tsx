@@ -185,7 +185,7 @@ export function VideosLibrary() {
                     >
                       <div className="video-thumb">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={vid.image} alt={vid.title} className="img-cover" loading="lazy" />
+                        <img src={vid.image} alt={vid.title} className="img-cover" decoding="async" />
                         <span className="video-play-badge" aria-hidden="true">
                           <Play size={18} />
                         </span>
@@ -298,19 +298,19 @@ export function SupportOverviewView() {
           <div className="process-flow-grid">
             <div className="process-column">
               <h3>Pre-Sales Scoping</h3>
-              <p style={{ fontSize: 13.5, margin: 0 }}>
+              <p className="card-subcopy">
                 Review heating load types, boiler/manifold interfaces and wall-box fitment before ordering samples.
               </p>
             </div>
             <div className="process-column">
               <h3>OEM Engineering Support</h3>
-              <p style={{ fontSize: 13.5, margin: 0 }}>
+              <p className="card-subcopy">
                 Align schematic drawings, enclosure CAD, firmware behavior and regional manual translations.
               </p>
             </div>
             <div className="process-column">
               <h3>Installer Documentation</h3>
-              <p style={{ fontSize: 13.5, margin: 0 }}>
+              <p className="card-subcopy">
                 Maintain clean wiring diagrams, pairing workflows and troubleshooting guides per verified model.
               </p>
             </div>

@@ -60,18 +60,22 @@ test('all rendered stylesheets, scripts, images and background videos load', asy
     for (const match of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) images.add(match[1]);
     for (const match of html.matchAll(/<video\b[^>]*\bsrc="([^"]+)"/g)) videos.add(match[1]);
   }
+  let allCss = '';
   for (const asset of assets) {
     const response = await request.get(asset.replaceAll('&amp;', '&'));
     expect(response.status(), asset).toBe(200);
     if (asset.includes('.css')) {
       expect(response.headers()['content-type'], asset).toContain('text/css');
       const css = await response.text();
-      expect(css, asset).toContain('.header');
-      expect(css, asset).toContain('--color-primary');
+      expect(css.length, asset).toBeGreaterThan(0);
+      allCss += '\n' + css;
     } else {
       expect(response.headers()['content-type'], asset).toMatch(/javascript/);
     }
   }
+  expect(allCss).toContain('.header');
+  expect(allCss).toContain('--color-primary');
+  expect(allCss).toContain('@font-face');
   expect(images.size).toBeGreaterThan(20);
   for (const img of images) {
     const response = await request.get(img.replaceAll('&amp;', '&'));

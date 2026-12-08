@@ -10,6 +10,7 @@ import { useB2BShortlist } from './B2BShortlist';
 import { Container } from './LayoutPrimitives';
 
 type InterfaceFilter = 'all' | 'touch' | 'rotary' | 'trv' | 'hydronic-hub';
+type ProtocolFilter = 'all' | 'wifi' | 'rf' | 'zigbee' | 'modbus';
 
 function matchesInterface(product: ProductRecord, filter: InterfaceFilter): boolean {
   if (filter === 'all') return true;
@@ -17,6 +18,15 @@ function matchesInterface(product: ProductRecord, filter: InterfaceFilter): bool
   if (filter === 'rotary') return product.variantStyle === 'round-dial';
   if (filter === 'trv') return product.variantStyle === 'valve';
   return product.variantStyle === 'actuator' || product.variantStyle === 'hub';
+}
+
+function matchesProtocol(product: ProductRecord, filter: ProtocolFilter): boolean {
+  if (filter === 'all') return true;
+  const hay = `${product.name} ${product.eyebrow} ${product.capabilities.join(' ')} ${product.highlights.join(' ')} ${product.description}`.toLowerCase();
+  if (filter === 'wifi') return /\bwi-?fi\b/.test(hay);
+  if (filter === 'rf') return /\brf\b|\bwireless\b|433\s*mhz|868\s*mhz/.test(hay);
+  if (filter === 'zigbee') return /\bzigbee\b|\bgateway\b|\bhub\b/.test(hay);
+  return /\bmodbus\b|\brs485\b|\bbms\b/.test(hay);
 }
 
 export function ProductCard({ product: p }: { product: ProductRecord }) {
@@ -30,7 +40,7 @@ export function ProductCard({ product: p }: { product: ProductRecord }) {
         <span className="product-card-sku">{p.reference}</span>
         <Link href={`/products/${p.category}/${p.slug}`} className="product-card-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt={p.name} className="img-contain" loading="lazy" />
+          <img src={p.image} alt={p.name} className="img-cover" decoding="async" />
         </Link>
       </div>
 
@@ -39,6 +49,13 @@ export function ProductCard({ product: p }: { product: ProductRecord }) {
         <h3>
           <Link href={`/products/${p.category}/${p.slug}`}>{p.name}</Link>
         </h3>
+        <div className="product-card-caps" aria-label="Technical capabilities">
+          {p.capabilities.map((cap) => (
+            <span className="product-cap-pill" key={cap}>
+              {cap}
+            </span>
+          ))}
+        </div>
         <div className="product-card-divider" />
         <ul className="product-card-bullets">
           {p.highlights.map((h) => (
@@ -71,7 +88,7 @@ export function ProductCard({ product: p }: { product: ProductRecord }) {
             </button>
           </div>
 
-          <Link href={`/products/${p.category}/${p.slug}`} className="text-link" style={{ fontSize: 13 }}>
+          <Link href={`/products/${p.category}/${p.slug}`} className="text-link">
             <span>Specs &amp; Quote</span>
             <ChevronRight size={14} aria-hidden="true" />
           </Link>
@@ -86,6 +103,7 @@ export function ProductGrid({ category }: { category?: string }) {
   const [selectedCat, setSelectedCat] = useState(category || 'all');
   const [application, setApplication] = useState('all');
   const [interfaceFilter, setInterfaceFilter] = useState<InterfaceFilter>('all');
+  const [protocolFilter, setProtocolFilter] = useState<ProtocolFilter>('all');
 
   const interfaceOptions: { id: InterfaceFilter; label: string }[] = [
     { id: 'all', label: 'All Interfaces' },
@@ -95,18 +113,28 @@ export function ProductGrid({ category }: { category?: string }) {
     { id: 'hydronic-hub', label: 'Actuator & Hub' },
   ];
 
+  const protocolOptions: { id: ProtocolFilter; label: string }[] = [
+    { id: 'all', label: 'All Protocols' },
+    { id: 'wifi', label: 'WiFi / App' },
+    { id: 'rf', label: 'RF Wireless' },
+    { id: 'zigbee', label: 'Zigbee / Hub' },
+    { id: 'modbus', label: 'Modbus / BMS' },
+  ];
+
   const hasActiveFilter =
     query.trim() !== '' ||
     selectedCat !== (category || 'all') ||
     application !== 'all' ||
-    interfaceFilter !== 'all';
+    interfaceFilter !== 'all' ||
+    protocolFilter !== 'all';
 
   const filtered = products.filter(
     (p) =>
       (selectedCat === 'all' || p.category === selectedCat) &&
       (application === 'all' || p.application === application) &&
       matchesInterface(p, interfaceFilter) &&
-      `${p.name} ${p.reference} ${p.eyebrow} ${p.application} ${p.highlights.join(' ')}`
+      matchesProtocol(p, protocolFilter) &&
+      `${p.name} ${p.reference} ${p.eyebrow} ${p.application} ${p.capabilities.join(' ')} ${p.highlights.join(' ')}`
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
@@ -214,12 +242,30 @@ export function ProductGrid({ category }: { category?: string }) {
                       setSelectedCat(category || 'all');
                       setApplication('all');
                       setInterfaceFilter('all');
+                      setProtocolFilter('all');
                     }}
                   >
                     <RotateCcw size={13} aria-hidden="true" />
                     <span>Reset</span>
                   </button>
                 )}
+              </div>
+
+              <div className="catalog-parametric-row">
+                <span className="mono-label catalog-parametric-label">PROTOCOL:</span>
+                <div className="catalog-chip-group" role="group" aria-label="Filter by protocol or connectivity">
+                  {protocolOptions.map((opt) => (
+                    <button
+                      type="button"
+                      key={opt.id}
+                      className={`catalog-filter-chip ${protocolFilter === opt.id ? 'is-active' : ''}`}
+                      aria-pressed={protocolFilter === opt.id}
+                      onClick={() => setProtocolFilter(opt.id)}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -236,6 +282,7 @@ export function ProductGrid({ category }: { category?: string }) {
                     setSelectedCat('all');
                     setApplication('all');
                     setInterfaceFilter('all');
+                    setProtocolFilter('all');
                   }}
                 >
                   <RotateCcw size={14} aria-hidden="true" />

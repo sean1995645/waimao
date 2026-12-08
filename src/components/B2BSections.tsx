@@ -120,6 +120,75 @@ export function B2BCollaborationMatrix({ compact = false }: { compact?: boolean 
   );
 }
 
+export function B2BSourcingWorkflow() {
+  const steps = [
+    {
+      step: '01 · SCOPING',
+      title: 'Spec & Compatibility Match',
+      desc: 'Confirm boiler dry-contact, electric load, hydronic manifold voltage, NTC sensor beta and regional wall-box dimensions.',
+    },
+    {
+      step: '02 · EVALUATION',
+      title: 'Sample Evaluation Kit',
+      desc: 'Test physical enclosure finish, terminal spacing, installer wiring layout and mobile app pairing with your engineering desk.',
+    },
+    {
+      step: '03 · TAILORING',
+      title: 'OEM Artwork / ODM EVT-DVT',
+      desc: 'Finalize silk-screen branding, localized user manuals and giftbox artwork—or PCB schematics, firmware & CAD prototypes.',
+    },
+    {
+      step: '04 · DELIVERY',
+      title: 'Pilot QC & Export Shipment',
+      desc: 'Execute agreed functional checks, pre-shipment AQL inspection criteria and target-market compliance documentation handoff.',
+    },
+  ];
+
+  const standards = [
+    { region: 'EUROPEAN STANDARD', title: 'EU 86×86mm / 60mm Round', detail: '230V AC · Relay / Hydronic / TRV' },
+    { region: 'UNITED KINGDOM', title: 'UK Back-Box Architecture', detail: 'Gas Boiler & Dual-Sensor Floor' },
+    { region: 'NORTH AMERICA', title: '120V / 24VAC Options', detail: 'Configurable per Project Brief' },
+    { region: 'PROTOCOLS', title: 'WiFi · Zigbee · RF · Modbus', detail: 'White-Label App & BMS Ready' },
+  ];
+
+  return (
+    <section className="section-block" aria-labelledby="b2b-export-workflow-heading">
+      <Reveal>
+        <Container>
+          <div className="section-header">
+            <span className="section-eyebrow">GLOBAL EXPORT EXECUTION</span>
+            <h2 id="b2b-export-workflow-heading">Regional Standard Fitment &amp; 4-Step B2B Sourcing Flow</h2>
+            <p>
+              Designed for international HVAC distributors, contractors and brand partners—aligning electrical interfaces,
+              mounting plates and OEM deliverables before production.
+            </p>
+          </div>
+
+          <div className="export-workflow-grid">
+            {steps.map((s) => (
+              <div className="export-step-card" key={s.step}>
+                <span className="export-step-num">{s.step}</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="regional-standards-strip" aria-label="Regional wall-box and protocol compatibility">
+            {standards.map((st) => (
+              <div className="regional-standard-item" key={st.region}>
+                <span className="mono-label">{st.region}</span>
+                <strong>{st.title}</strong>
+                <span>{st.detail}</span>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Reveal>
+    </section>
+  );
+}
+
 export function B2BCtaBand({
   kicker = 'B2B SOURCING & OEM / ODM DESK',
   title = 'Ready to Source or Customize Your Next Thermostat Line?',

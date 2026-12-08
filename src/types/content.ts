@@ -29,6 +29,7 @@ export interface ProductRecord {
   darkImage: string;
   gallery: string[];
   highlights: string[];
+  capabilities: string[];
   status: string;
   description: string;
   specifications: [string, string][];
@@ -89,6 +90,7 @@ export interface HeroSlide {
   id: string;
   eyebrow: string;
   headline: string;
+  subtitle: string;
   ctaLabel: string;
   ctaHref: string;
   visualType: 'oem' | 'thermostats' | 'smart-hvac';

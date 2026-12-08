@@ -14,7 +14,7 @@ export function ArticleCard({ article }: { article: ArticleRecord }) {
     <article className="article-card">
       <Link href={`/blog/${article.slug}`} className="article-card-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={article.image} alt={article.title} className="img-cover" loading="lazy" />
+        <img src={article.image} alt={article.title} className="img-cover" decoding="async" />
       </Link>
       <div className="article-card-body">
         <span className="article-tag">{article.category}</span>

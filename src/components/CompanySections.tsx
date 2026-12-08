@@ -40,7 +40,7 @@ export function AboutPageView() {
                 controllers—supporting wholesale distribution, private-label OEM and full-cycle ODM programs.
               </p>
 
-              <div className="iaboutus-stats-bar" style={{ position: 'static', width: '100%', padding: '20px 0 0', marginTop: 12 }}>
+              <div className="about-inline-stats">
                 <div className="iaboutus-stat">
                   <div>
                     <strong>7 Lines</strong>
@@ -80,11 +80,11 @@ export function AboutPageView() {
             <div className="rd-card">
               <div className="rd-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/factory/rd-1.jpg" alt="Hardware and PCB engineering center" className="img-cover" loading="lazy" />
+                <img src="/images/factory/rd-1.jpg" alt="Hardware and PCB engineering center" className="img-cover" decoding="async" />
               </div>
               <div className="rd-card-body">
                 <h3>Hardware &amp; Firmware Engineering</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <p className="card-subcopy">
                   Schematic design, relay &amp; sensor architecture, RF/WiFi/Zigbee integration and thermal validation.
                 </p>
               </div>
@@ -92,11 +92,11 @@ export function AboutPageView() {
             <div className="rd-card">
               <div className="rd-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/factory/rd-2.jpg" alt="Industrial design and connected software studio" className="img-cover" loading="lazy" />
+                <img src="/images/factory/rd-2.jpg" alt="Industrial design and connected software studio" className="img-cover" decoding="async" />
               </div>
               <div className="rd-card-body">
                 <h3>Industrial Design &amp; Connected Software</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <p className="card-subcopy">
                   Regional wall-box mechanical CAD, faceplate CMF customization and white-label mobile app workflows.
                 </p>
               </div>
@@ -121,10 +121,10 @@ export function AboutPageView() {
               <div className="rd-card" key={item.caption}>
                 <div className="rd-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.img} alt={item.caption} className="img-cover" loading="lazy" />
+                  <img src={item.img} alt={item.caption} className="img-cover" decoding="async" />
                 </div>
                 <div className="rd-card-body">
-                  <h3 style={{ margin: 0, fontSize: 15 }}>{item.caption}</h3>
+                  <h3 style={{ margin: 0, fontSize: 17 }}>{item.caption}</h3>
                 </div>
               </div>
             ))}
@@ -223,7 +223,7 @@ export function AboutPageView() {
             </div>
             <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-5.jpg" alt="Heatnexis quality and testing workshop" className="img-cover" loading="lazy" />
+              <img src="/images/factory/env-5.jpg" alt="Heatnexis quality and testing workshop" className="img-cover" decoding="async" />
             </div>
           </div>
         </Container>
@@ -252,7 +252,7 @@ export function AboutPageView() {
                   padding: '26px 20px',
                   textAlign: 'center',
                   fontWeight: 700,
-                  fontSize: 14.5,
+                  fontSize: 15,
                   color: 'var(--color-title)',
                 }}
               >
@@ -298,11 +298,11 @@ export function AdvantagesPageView() {
               <div className="rd-card" key={item.title}>
                 <div className="rd-card-media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.img} alt={item.title} className="img-cover" loading="lazy" />
+                  <img src={item.img} alt={item.title} className="img-cover" decoding="async" />
                 </div>
                 <div className="rd-card-body">
                   <h3>{item.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5 }}>{item.desc}</p>
+                  <p className="card-subcopy">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -382,7 +382,7 @@ export function AdvantagesPageView() {
               <h2 style={{ margin: '0 0 16px' }}>Manufacturing &amp; Supply Readiness</h2>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 {['Incoming component inspection', 'In-circuit functional testing', 'Aging & burn-in screening', 'Pre-shipment AQL review'].map((line) => (
-                  <li key={line} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5 }}>
+                  <li key={line} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14.5 }}>
                     <CheckCircle2 size={16} color="var(--color-primary)" aria-hidden="true" />
                     <span>{line}</span>
                   </li>
@@ -395,7 +395,7 @@ export function AdvantagesPageView() {
             </div>
             <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/manufacturing.jpg" alt="Heatnexis PCB testing and soldering" className="img-cover" loading="lazy" />
+              <img src="/images/factory/manufacturing.jpg" alt="Heatnexis PCB testing and soldering" className="img-cover" decoding="async" />
             </div>
           </div>
         </Container>
@@ -419,11 +419,11 @@ export function JoinUsPageView() {
             <div className="rd-card">
               <div className="rd-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/factory/join-1.jpg" alt="Engineering and product team culture" className="img-cover" loading="lazy" />
+                <img src="/images/factory/join-1.jpg" alt="Engineering and product team culture" className="img-cover" decoding="async" />
               </div>
               <div className="rd-card-body">
                 <h3>Engineering &amp; Product Roles</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <p className="card-subcopy">
                   Future openings in embedded HVAC firmware, hardware PCB engineering and mechanical CAD will be listed
                   here once HR announcements are approved.
                 </p>
@@ -432,11 +432,11 @@ export function JoinUsPageView() {
             <div className="rd-card">
               <div className="rd-card-media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/factory/join-2.jpg" alt="Global B2B partnership collaboration" className="img-cover" loading="lazy" />
+                <img src="/images/factory/join-2.jpg" alt="Global B2B partnership collaboration" className="img-cover" decoding="async" />
               </div>
               <div className="rd-card-body">
                 <h3>International B2B Partnerships</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <p className="card-subcopy">
                   Distributors, regional agents and HVAC system integrators can prepare an introduction via our Contact
                   page.
                 </p>
@@ -535,13 +535,13 @@ export function ContactPageView() {
                   />
                 </a>
                 <div>
-                  <strong style={{ display: 'block', fontSize: 14.5, color: 'var(--color-title)', marginBottom: 4 }}>
+                  <strong style={{ display: 'block', fontSize: 15, color: 'var(--color-title)', marginBottom: 4 }}>
                     Scan WhatsApp QR Code
                   </strong>
-                  <span style={{ display: 'block', fontSize: 13, color: 'var(--color-text-muted)' }}>
+                  <span style={{ display: 'block', fontSize: 14, color: 'var(--color-text-muted)' }}>
                     Direct B2B sales &amp; OEM/ODM desk
                   </span>
-                  <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--color-primary)', marginTop: 4 }}>
+                  <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--color-primary)', marginTop: 4 }}>
                     wa.me/8617301760334
                   </span>
                 </div>
@@ -575,8 +575,8 @@ export function ContactPageView() {
             <div className="contact-location-card">
               <MapPin size={22} aria-hidden="true" />
               <div>
-                <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>Shanghai Sales &amp; OEM/ODM Office</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>Shanghai Sales &amp; OEM/ODM Office</h3>
+                <p className="card-subcopy">
                   People&apos;s Square, Huangpu District, Shanghai, China — Wholesale pricing, distributor onboarding and
                   custom RFQ engineering review.
                 </p>
@@ -585,8 +585,8 @@ export function ContactPageView() {
             <div className="contact-location-card">
               <Factory size={22} aria-hidden="true" />
               <div>
-                <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>Manufacturing &amp; R&amp;D Coordination</h3>
-                <p style={{ margin: 0, fontSize: 13.5 }}>
+                <h3 style={{ margin: '0 0 6px', fontSize: 17 }}>Manufacturing &amp; R&amp;D Coordination</h3>
+                <p className="card-subcopy">
                   Sample prototyping, PCB/enclosure engineering and export quality inspection coordinated via Shanghai.
                 </p>
               </div>
@@ -595,15 +595,7 @@ export function ContactPageView() {
         </Container>
       </section>
 
-      <section
-        id="inquiry"
-        className="inquiry-backdrop-band"
-        style={{
-          backgroundImage: 'url(/images/factory/message-bg.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
+      <section id="inquiry" className="inquiry-backdrop-band">
         <Container>
           <div className="inquiry-card">
             <InquiryForm title="Service Inquiry" />
