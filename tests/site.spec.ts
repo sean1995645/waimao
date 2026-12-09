@@ -72,6 +72,88 @@ test('FAQ accordion, downloads filter and truthful inquiry validation', async ({
   await expect(page.getByRole('link', { name: 'Open in Email Client' })).toBeVisible();
 });
 
+test('configured live inquiry UI confirms delivery and falls back truthfully on upstream failure', async ({ page }) => {
+  let postedBody: Record<string, unknown> | null = null;
+  let postMode: 'success' | 'fail502' = 'success';
+
+  await page.route('**/api/inquiry', async (route) => {
+    const method = route.request().method();
+    if (method === 'GET') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, configured: true, channels: ['email', 'feishu'] }),
+      });
+      return;
+    }
+
+    postedBody = route.request().postDataJSON() as Record<string, unknown>;
+    if (postMode === 'success') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ok: true,
+          configured: true,
+          referenceId: 'HN-RFQ-20261209-ABCD',
+          deliveredChannels: ['email', 'feishu'],
+          failedChannels: [],
+          message: 'Your B2B inquiry has been received by the Heatnexis desk.',
+        }),
+      });
+    } else {
+      await route.fulfill({
+        status: 502,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ok: false,
+          configured: true,
+          deliveredChannels: [],
+          failedChannels: [{ channel: 'feishu', reason: 'HTTP 500' }],
+          error:
+            'Live inquiry delivery failed temporarily. Your inquiry has not been sent; please use the local draft or WhatsApp/Email handoff below.',
+        }),
+      });
+    }
+  });
+
+  await page.goto('/contact');
+  await expect(page.getByRole('button', { name: 'Send B2B Inquiry' })).toBeVisible();
+
+  await page.getByLabel('Company *', { exact: true }).fill('Nordic Klima GmbH');
+  await page.getByLabel('Name *', { exact: true }).fill('Lukas Meyer');
+  await page.getByLabel('Business email *').fill('lukas@nordicklima.de');
+  await page.getByLabel('Country / Market *').fill('Germany');
+  await page.getByLabel('Project requirements *').fill('Interested in 300 pcs WiFi underfloor thermostats with EU 86mm OEM box.');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Send B2B Inquiry' }).click();
+
+  await expect(page.getByRole('status')).toContainText('HN-RFQ-20261209-ABCD');
+  await expect(page.getByRole('status')).toContainText('Email Desk');
+  await expect(page.getByRole('status')).toContainText('Feishu Bot');
+  await expect(page.getByRole('button', { name: 'Download Receipt (.txt)' })).toBeVisible();
+  expect(postedBody).toMatchObject({
+    company: 'Nordic Klima GmbH',
+    name: 'Lukas Meyer',
+    email: 'lukas@nordicklima.de',
+    market: 'Germany',
+    website: '',
+  });
+
+  postMode = 'fail502';
+  await page.getByLabel('Company *', { exact: true }).fill('Nordic Klima GmbH');
+  await page.getByLabel('Name *', { exact: true }).fill('Lukas Meyer');
+  await page.getByLabel('Business email *').fill('lukas@nordicklima.de');
+  await page.getByLabel('Country / Market *').fill('Germany');
+  await page.getByLabel('Project requirements *').fill('Retrying inquiry delivery to verify fallback draft behavior.');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Send B2B Inquiry' }).click();
+
+  await expect(page.getByRole('status')).toContainText('has not been sent');
+  await expect(page.getByRole('link', { name: 'Send Draft via WhatsApp' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open in Email Client' })).toBeVisible();
+});
+
 test('B2B multi-model RFQ shortlist, side-by-side comparison matrix and parametric filters work', async ({ page }) => {
   await page.goto('/products');
   await page.getByRole('button', { name: 'Rotary Dial', exact: true }).click();

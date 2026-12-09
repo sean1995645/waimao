@@ -96,6 +96,9 @@ test('all rendered stylesheets, scripts, images and background videos load', asy
 
 test('404 and inquiry endpoint do not imply success', async ({ request }) => {
   expect((await request.get('/missing-unpublished-page')).status()).toBe(404);
+  const statusRes = await request.get('/api/inquiry');
+  expect(statusRes.status()).toBe(200);
+  expect(await statusRes.json()).toMatchObject({ ok: true, configured: false, channels: [] });
   const response = await request.post('/api/inquiry', { data: { email: 'qa@example.com' } });
   expect(response.status()).toBe(503);
   expect(await response.json()).toMatchObject({ ok: false });

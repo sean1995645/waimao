@@ -126,6 +126,22 @@ The BEOK Controls B2B smart thermostat website has been rebuilt from the ground 
   - `pnpm test` (`tests/site.spec.ts` & `tests/http.spec.ts`): **42 / 42 passed** (`desktop` 1440×900, `tablet` 768×1024, `mobile` 390×844), verifying typography floor (`>=16px` body, zero visible sub-12px text), full-page image readiness, adaptive Header logo, `/about` stats bounds, Protocol filters, `4` visual gallery thumbnails, hero videos, and HTTP `503` inquiry draft truthfulness.
   - Desktop/mobile geometry & visual inspection (`reference/comparison/b2b-opt/`): confirmed **0** nav-wrapping/horizontal-overflow issues across `1440×900`, `1280×800`, `1024×768`, **12 / 12** Mega Menu dropdown checks (`clipLeft: false`, `clipRight: false`), zero `.b2b-sourcing-bar` vs `.aside-module` overlap, and visually verified full-page screenshots across 10 desktop + 3 mobile routes.
 
+## Multi-Channel Real-Time `/api/inquiry` Delivery (`Email / Feishu / WeCom / WeChat`)
+- Built shared Web-Standard delivery router [worker/inquiry.mjs](worker/inquiry.mjs) (+ TypeScript types `worker/inquiry.d.ts`) executed identically on **Cloudflare Workers** (`worker/index.ts`) and **Node preview** (`scripts/serve-out.mjs` with zero-dependency `.env.local`/`.env` loading):
+  - **Email (`RESEND_API_KEY`)**: Resend API with `reply_to` set to buyer email, multi-recipient support (`INQUIRY_TO_EMAIL`), and XSS-escaped HTML + plaintext B2B RFQ summary.
+  - **Feishu Bot (`FEISHU_WEBHOOK_URL` + optional `FEISHU_WEBHOOK_SECRET`)**: Structured red interactive card with verified Feishu v2 HMAC-SHA256 signature (`timestamp` + `sign`).
+  - **WeCom Group Bot (`WECOM_WEBHOOK_URL`)**: Formatted Markdown notification with full RFQ context and shortlisted SKUs.
+  - **Personal WeChat (`SERVERCHAN_SENDKEY`)**: ServerChan HTTPS push alert.
+  - **Strict Truthfulness & Validation**: Returns HTTP `503` when zero channels are configured; rejects bots (`website` honeypot) or invalid fields (`400`) before any upstream call; returns `200` with `HN-RFQ-YYYYMMDD-XXXX` + confirmed `deliveredChannels` when at least 1 channel succeeds; returns `502` if all upstream channels fail (`has not been sent`).
+- Upgraded `src/components/InquiryForm.tsx` and `src/styles/globals.css`: checks `GET /api/inquiry` on mount, automatically switches button to `Send B2B Inquiry` when live channels are configured (staying `Prepare Inquiry` when `configured === false`), renders green `.inquiry-success-result` tracking card + downloadable `.txt` receipt on `200`, and retains full 4-channel local draft handoff on `503`/`502`.
+- Documented configuration in `.env.example` and `docs/inquiry-notifications.md`.
+- **Verification**:
+  - `node --test tests/inquiry-delivery.test.mjs`: **6 / 6 passed** (unconfigured 503, 4-channel happy path + HMAC crypto verification + HTML escaping, 400 validation/honeypot, partial upstream failure 200, total failure 502, `serve-out.mjs` subprocess HTTP E2E).
+  - `pnpm typecheck`: 0 errors.
+  - `pnpm lint`: 0 warnings, 0 errors.
+  - `pnpm build`: **88 / 88** static pages built cleanly.
+  - `pnpm test` (`BASE_URL=http://127.0.0.1:3199`): **45 / 45 passed** across `desktop`, `tablet`, and `mobile` (verifying both `503` unconfigured draft mode and mocked `200` live confirmation + `502` fallback UI behavior).
+
 ## Active Local Server & Remaining External Blockers
 - Scoped Git commits created on branch `prod`, preserving all unrelated deletions outside the new implementation scope.
 - Fresh production server live on `http://localhost:3000/`.
