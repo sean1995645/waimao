@@ -142,7 +142,7 @@ export function PageBody({ page }: { page: PageRecord }) {
             { label: 'Downloads', href: '/support/downloads' },
             { label: 'Videos', href: '/support/videos' },
             { label: 'Terms of Service', href: '/support/terms' },
-            { label: 'About Heatnexis', href: '/about' },
+            { label: 'About HeatNexis', href: '/about' },
             { label: 'Our Advantages', href: '/about/advantages' },
             { label: 'Join Us', href: '/about/join-us' },
             { label: 'Contact Us', href: '/contact' },
@@ -183,8 +183,12 @@ export function PageBody({ page }: { page: PageRecord }) {
               <h2 style={{ marginTop: 0 }}>{page.title}</h2>
               <p>{page.description}</p>
               <p className="notice-box">
-                This notice is an interim legal placeholder pending final corporate review by the operating Heatnexis
-                legal entity prior to public commercial launch.
+                Operated by Shanghai HeatNexis Industrial Co., Ltd. (上海赫耐思实业有限公司) · Brand: HeatNexis ·
+                Official Website:{' '}
+                <a href="https://www.heatnexis.com" target="_blank" rel="noopener noreferrer" className="text-link">
+                  www.heatnexis.com
+                </a>{' '}
+                · Smart Heating, Better Living.
               </p>
               <Link href="/contact" className="text-link">
                 Contact Us →

@@ -31,11 +31,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Heatnexis | Smart Thermostat OEM/ODM Manufacturer',
-    template: '%s | Heatnexis',
+    default: 'HeatNexis | Smart Heating, Better Living — Smart Thermostat OEM/ODM',
+    template: '%s | HeatNexis',
   },
   description:
-    'Heatnexis: professional B2B smart thermostat and heating control OEM/ODM solutions for global distributors, HVAC contractors and brand partners.',
+    'HeatNexis (Shanghai HeatNexis Industrial Co., Ltd.) — Smart Heating, Better Living. Professional B2B smart thermostat and heating control OEM/ODM solutions for global distributors, HVAC contractors and brand partners.',
   robots: {
     index: process.env.INDEX_SITE === 'true',
     follow: true,

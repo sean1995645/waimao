@@ -176,7 +176,7 @@ export function ProductDetailView({ product }: { product: ProductRecord }) {
   const inCompare = isCompared(product.slug);
 
   const whatsappConsultUrl = `${site.contact.whatsappUrl}?text=${encodeURIComponent(
-    `Hello Heatnexis B2B Desk, I would like specs/pricing for ${product.name} (${product.reference}).`,
+    `Hello HeatNexis B2B Desk, I would like specs/pricing for ${product.name} (${product.reference}).`,
   )}`;
 
   const featureIcons = [
@@ -423,7 +423,7 @@ export function ProductDetailView({ product }: { product: ProductRecord }) {
       {/* Product FAQ */}
       <section className="section-block is-surface">
         <Container>
-          <SectionTitle title="FAQ" subtitle="Common technical and sourcing questions for Heatnexis products." />
+          <SectionTitle title="FAQ" subtitle="Common technical and sourcing questions for HeatNexis products." />
           <FAQAccordion limit={4} showTabs={false} />
         </Container>
       </section>
@@ -440,7 +440,7 @@ export function ProductDetailView({ product }: { product: ProductRecord }) {
       {/* Related Products */}
       <section className="section-block">
         <Container>
-          <SectionTitle title="Related Products" subtitle="Explore complementary Heatnexis heating control categories." />
+          <SectionTitle title="Related Products" subtitle="Explore complementary HeatNexis heating control categories." />
           <div className="product-grid">
             {related.map((item) => (
               <ProductCard key={item.slug} product={item} />

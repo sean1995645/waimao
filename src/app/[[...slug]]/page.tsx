@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: p.description,
     alternates: { canonical: p.path },
     openGraph: {
-      title: `${p.title} | Heatnexis`,
+      title: `${p.title} | HeatNexis`,
       description: p.description,
       url: p.path,
-      siteName: 'Heatnexis',
+      siteName: site.name,
       type: p.kind === 'article' ? 'article' : 'website',
     },
   };
@@ -72,8 +72,12 @@ export default async function Page({ params }: Props) {
     jsonLdGraph.push({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Heatnexis',
+      name: site.name,
+      legalName: site.legalNameEn,
+      alternateName: site.legalNameZh,
+      slogan: site.slogan,
       url: site.url,
+      logo: `${site.url}/images/brand/heatnexis-logo.png`,
       description: page.description,
       email: site.contact.email,
       telephone: site.contact.whatsapp,
@@ -92,7 +96,7 @@ export default async function Page({ params }: Props) {
         '@type': 'Product',
         name: prod.name,
         sku: prod.reference,
-        brand: { '@type': 'Brand', name: 'Heatnexis' },
+        brand: { '@type': 'Brand', name: site.name },
         description: prod.description,
       });
     }
@@ -104,7 +108,7 @@ export default async function Page({ params }: Props) {
         '@type': 'Article',
         headline: art.title,
         datePublished: art.date.replaceAll('.', '-'),
-        author: { '@type': 'Organization', name: 'Heatnexis' },
+        author: { '@type': 'Organization', name: site.name },
         description: art.excerpt,
       });
     }

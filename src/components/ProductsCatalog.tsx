@@ -286,7 +286,7 @@ export function ProductGrid({ category }: { category?: string }) {
                   }}
                 >
                   <RotateCcw size={14} aria-hidden="true" />
-                  <span>Show all 20 Heatnexis models</span>
+                  <span>Show all 20 HeatNexis models</span>
                 </button>
               </div>
             ) : (
@@ -320,7 +320,7 @@ export function ProductGrid({ category }: { category?: string }) {
       <B2BCtaBand
         kicker="CUSTOM HARDWARE & PRIVATE LABEL"
         title="Need Custom Voltage, Protocol or Brand Packaging?"
-        description="Every Heatnexis thermostat family supports private-label fascia branding, regional EU/UK/US back-box tooling and custom relay or wireless protocol configurations."
+        description="Every HeatNexis thermostat family supports private-label fascia branding, regional EU/UK/US back-box tooling and custom relay or wireless protocol configurations."
       />
     </>
   );

@@ -1,4 +1,4 @@
-# Heatnexis `/api/inquiry` 实时询盘推送配置指南
+# HeatNexis `/api/inquiry` 实时询盘推送配置指南
 
 网站询盘接口 `/api/inquiry` 同时运行在 **Cloudflare Worker（生产环境 [worker/index.ts](../worker/index.ts)）** 与 **本地静态预览服务器（[scripts/serve-out.mjs](../scripts/serve-out.mjs)）**，核心调度逻辑位于 [worker/inquiry.mjs](../worker/inquiry.mjs)。
 
@@ -25,8 +25,8 @@
 1. 注册登录 [Resend](https://resend.com/)（免费额度每月 3,000 封、每日 100 封），创建 **API Key** 填入 **`RESEND_API_KEY`**。
 2. 填写接收询盘的邮箱 **`INQUIRY_TO_EMAIL`**（支持多个邮箱用英文逗号 `,` 分隔，默认 `sean.org.cn@gmail.com`）。
 3. **发件人 `INQUIRY_FROM_EMAIL` 说明**：
-   - 未绑定域名测试期可使用 `Heatnexis B2B Desk <onboarding@resend.dev>`（仅可发送至 Resend 账号自己的注册邮箱）。
-   - 正式上线前请在 Resend 后台验证你的官网域名（添加 SPF/DKIM DNS 记录），再将 **`INQUIRY_FROM_EMAIL`** 改为 `Heatnexis B2B Desk <rfq@你的域名>`，即可稳定投递到任意公司邮箱并保留客户 `Reply-To`。
+   - 未绑定域名测试期可使用 `HeatNexis B2B Desk <onboarding@resend.dev>`（仅可发送至 Resend 账号自己的注册邮箱）。
+   - 正式上线前请在 Resend 后台验证你的官网域名（添加 SPF/DKIM DNS 记录），再将 **`INQUIRY_FROM_EMAIL`** 改为 `HeatNexis B2B Desk <rfq@你的域名>`，即可稳定投递到任意公司邮箱并保留客户 `Reply-To`。
 
 ### 4. 微信个人实时提醒（Server酱 / ServerChan）
 1. 访问 [Server酱官网](https://sct.ftqq.com/) 微信扫码登录，绑定你的微信消息通道（服务号 / 企业微信应用号）。

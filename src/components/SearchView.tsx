@@ -109,7 +109,7 @@ function SearchInner() {
     <section className="section-block">
       <Container>
         <form className="page-search" action="/search">
-          <label htmlFor="search-query">Search Heatnexis products, SKU codes, solutions, services and FAQs</label>
+          <label htmlFor="search-query">Search HeatNexis products, SKU codes, solutions, services and FAQs</label>
           <div className="search-row">
             <input
               id="search-query"

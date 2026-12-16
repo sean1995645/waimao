@@ -10,9 +10,9 @@ export function FloatingContact() {
   return (
     <aside className="aside-module" aria-label="Quick contact and navigation controls">
       {open && (
-        <div className="contact-popover" role="region" aria-label="Heatnexis quick inquiry">
+        <div className="contact-popover" role="region" aria-label="HeatNexis quick inquiry">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <h3 style={{ margin: 0 }}>Contact Heatnexis</h3>
+            <h3 style={{ margin: 0 }}>Contact HeatNexis</h3>
             <button type="button" aria-label="Close contact panel" onClick={() => setOpen(false)}>
               <X size={16} />
             </button>
@@ -55,7 +55,7 @@ export function FloatingContact() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/brand/whatsapp-qr.png"
-              alt="Scan Heatnexis WhatsApp QR Code"
+              alt="Scan HeatNexis WhatsApp QR Code"
               width={78}
               height={78}
               style={{ borderRadius: 4, background: '#fff', flexShrink: 0 }}

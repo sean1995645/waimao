@@ -47,7 +47,7 @@ export function InquiryForm({ product, title = 'Service Inquiry' }: { product?: 
   const [referenceId, setReferenceId] = useState('');
   const [deliveredChannels, setDeliveredChannels] = useState<string[]>([]);
   const [draftText, setDraftText] = useState('');
-  const [draftSubject, setDraftSubject] = useState('Heatnexis — B2B Project Inquiry');
+  const [draftSubject, setDraftSubject] = useState('HeatNexis — B2B Project Inquiry');
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -98,9 +98,9 @@ export function InquiryForm({ product, title = 'Service Inquiry' }: { product?: 
     const honeypot = String(d.get('website') || '');
     const shortlistedModels = shortlistProducts.map((p) => `${p.name} [${p.reference}] (${p.application})`);
 
-    const subject = `Heatnexis B2B RFQ — ${companyName || 'Partner'} (${inquiryType})`;
+    const subject = `HeatNexis B2B RFQ — ${companyName || 'Partner'} (${inquiryType})`;
     const body = [
-      'Heatnexis — B2B Project Inquiry Draft',
+      'HeatNexis — B2B Project Inquiry Draft',
       '======================================',
       `Company: ${companyName}`,
       `Name: ${contactName}`,
@@ -159,10 +159,10 @@ export function InquiryForm({ product, title = 'Service Inquiry' }: { product?: 
         setDeliveryState('sent');
         setReferenceId(refId);
         setDeliveredChannels(channels);
-        setDraftSubject(`Heatnexis B2B RFQ Receipt [${refId}] — ${companyName}`);
+        setDraftSubject(`HeatNexis B2B RFQ Receipt [${refId}] — ${companyName}`);
         setDraftText(receiptBody);
         setStatus(
-          `Your B2B inquiry has been sent to the Heatnexis desk (Reference: ${refId}). A copy of your brief is ready below for your records.`,
+          `Your B2B inquiry has been sent to the HeatNexis desk (Reference: ${refId}). A copy of your brief is ready below for your records.`,
         );
         form.reset();
       } else if (res.status === 400) {
@@ -203,7 +203,7 @@ export function InquiryForm({ product, title = 'Service Inquiry' }: { product?: 
       <div className="inquiry-form-head">
         <span className="section-eyebrow">STRUCTURED B2B RFQ BUILDER</span>
         <h2>{title}</h2>
-        <p>Prepare your sourcing, distribution or OEM/ODM customization requirements for Heatnexis.</p>
+        <p>Prepare your sourcing, distribution or OEM/ODM customization requirements for HeatNexis.</p>
       </div>
 
       {shortlistProducts.length > 0 && (
@@ -337,7 +337,7 @@ export function InquiryForm({ product, title = 'Service Inquiry' }: { product?: 
 
       {liveConfigured ? (
         <p className="notice-box inquiry-notice-live">
-          Direct B2B desk delivery is active. Submitting routes your inquiry straight to Heatnexis sales &amp;
+          Direct B2B desk delivery is active. Submitting routes your inquiry straight to HeatNexis sales &amp;
           engineering channels and saves a local copy below.
         </p>
       ) : (

@@ -81,7 +81,7 @@ export function HomePageView() {
             <span className="section-eyebrow">OEM / ODM ENGINEERING</span>
             <h2 id="home-tailor-heading">Tailor-Made Solution</h2>
             <p>
-              Specialized in the smart thermostat industry, Heatnexis structures end-to-end OEM/ODM workflows
+              Specialized in the smart thermostat industry, HeatNexis structures end-to-end OEM/ODM workflows
               covering R&amp;D design, hardware customization, software integration and verification.
             </p>
           </div>
@@ -258,7 +258,7 @@ export function HomePageView() {
           <SectionTitle
             eyebrow="GLOBAL MANUFACTURING PARTNER"
             title="Company Introduction"
-            subtitle="One-stop Smart Thermostat & Heating Control Solution Partner"
+            subtitle="Smart Heating, Better Living — Shanghai HeatNexis Industrial Co., Ltd."
           />
 
           <div className="iaboutus-band">
@@ -269,20 +269,20 @@ export function HomePageView() {
 
             <div className="iaboutus-inner">
               <div className="iaboutus-copy">
-                <h3 id="home-about-heading">Why Choose Heatnexis</h3>
+                <h3 id="home-about-heading">Why Choose HeatNexis</h3>
                 <p>
-                  Heatnexis supplies B2B smart thermostats, radiator valves, thermal actuators, wiring centres and
+                  HeatNexis supplies B2B smart thermostats, radiator valves, thermal actuators, wiring centres and
                   connected HVAC controllers for international distributors, wholesalers, contractors and brand partners—
                   supporting sample evaluation, private-label OEM and full-cycle ODM engineering.
                 </p>
                 <Link href="/about" className="btn-white">
-                  <span>About Heatnexis</span>
+                  <span>About HeatNexis</span>
                   <ChevronRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="iaboutus-stats-bar" aria-label="Heatnexis capability highlights">
+            <div className="iaboutus-stats-bar" aria-label="HeatNexis capability highlights">
               <div className="iaboutus-stat">
                 <Factory size={26} className="iaboutus-stat-icon" aria-hidden="true" />
                 <div>
@@ -316,7 +316,7 @@ export function HomePageView() {
             <div className="section-header">
               <span className="section-eyebrow">TECHNICAL INSIGHTS</span>
               <h2 id="home-news-heading">News and Information</h2>
-              <p>Technical buying guides, HVAC heating control knowledge and OEM/ODM insights from Heatnexis.</p>
+              <p>Technical buying guides, HVAC heating control knowledge and OEM/ODM insights from HeatNexis.</p>
             </div>
 
             <div className="inews-grid home-news-grid">

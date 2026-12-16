@@ -79,7 +79,7 @@ after(async () => {
   await new Promise((resolve) => mockServer.close(resolve));
 });
 
-describe('Heatnexis multi-channel /api/inquiry delivery', () => {
+describe('HeatNexis multi-channel /api/inquiry delivery', () => {
   const validBody = {
     company: 'Alpine Thermal GmbH',
     name: 'Stefan Weber',
@@ -101,7 +101,7 @@ describe('Heatnexis multi-channel /api/inquiry delivery', () => {
       RESEND_API_KEY: 're_test_secret_key',
       RESEND_API_URL: `${mockOrigin}/resend/emails`,
       INQUIRY_TO_EMAIL: 'sales@heatnexis.example, ops@heatnexis.example',
-      INQUIRY_FROM_EMAIL: 'Heatnexis Desk <rfq@heatnexis.example>',
+      INQUIRY_FROM_EMAIL: 'HeatNexis Desk <rfq@heatnexis.example>',
       FEISHU_WEBHOOK_URL: `${mockOrigin}/feishu/hook`,
       FEISHU_WEBHOOK_SECRET: 'feishu_sec_xyz',
       WECOM_WEBHOOK_URL: `${mockOrigin}/wecom/hook`,

@@ -74,7 +74,7 @@ export function DownloadsDirectory() {
             <span className="section-eyebrow">ENGINEERING SUBMITTALS</span>
             <h2 style={{ margin: '0 0 8px' }}>Technical Documentation &amp; Downloads</h2>
             <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>
-              Filter by Heatnexis product category and document type to request model-matched user manuals, technical
+              Filter by HeatNexis product category and document type to request model-matched user manuals, technical
               datasheets and wiring schematics from our B2B engineering desk.
             </p>
           </div>
@@ -208,7 +208,7 @@ export function VideosLibrary() {
             onClose={() => setSelectedVideo(null)}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <strong>{selectedVideo?.title || 'Heatnexis Video'}</strong>
+              <strong>{selectedVideo?.title || 'HeatNexis Video'}</strong>
               <button
                 type="button"
                 autoFocus
@@ -269,7 +269,7 @@ export function SupportOverviewView() {
           <SectionTitle
             eyebrow="PRE-SALES & INSTALLER ENABLEMENT"
             title="Technical Support & Documentation Hub"
-            subtitle="Structured after-sales and pre-sales engineering resources for Heatnexis distributors and HVAC installers."
+            subtitle="Structured after-sales and pre-sales engineering resources for HeatNexis distributors and HVAC installers."
           />
           <div className="qa-grid">
             {cards.map(({ icon: Icon, title, desc, href }) => (

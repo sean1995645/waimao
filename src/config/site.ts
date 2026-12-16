@@ -1,6 +1,10 @@
 export const site = {
-  name: 'Heatnexis',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  name: 'HeatNexis',
+  legalNameEn: 'Shanghai HeatNexis Industrial Co., Ltd.',
+  legalNameZh: '上海赫耐思实业有限公司',
+  slogan: 'Smart Heating, Better Living',
+  domain: 'www.heatnexis.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.heatnexis.com',
   inquiryConfigured: false,
   contact: {
     whatsapp: '+86 173 0176 0334',

@@ -156,9 +156,9 @@ async function sendResendEmail(payload, referenceId, env) {
     .map((addr) => addr.trim())
     .filter(Boolean);
   const to = toList.length > 0 ? toList : ['sean.org.cn@gmail.com'];
-  const from = cleanLine(env.INQUIRY_FROM_EMAIL, 200) || 'Heatnexis B2B Desk <onboarding@resend.dev>';
+  const from = cleanLine(env.INQUIRY_FROM_EMAIL, 200) || 'HeatNexis B2B Desk <onboarding@resend.dev>';
   const subject = cleanLine(
-    `Heatnexis B2B RFQ [${referenceId}] — ${payload.company} (${payload.market})`,
+    `HeatNexis B2B RFQ [${referenceId}] — ${payload.company} (${payload.market})`,
     220,
   );
   const text = buildSummaryLines(payload, referenceId).join('\n');
@@ -180,7 +180,7 @@ async function sendResendEmail(payload, referenceId, env) {
 
   const html = [
     '<div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;color:#0f172a;">',
-    `<h2 style="margin:0 0 12px;color:#c81e2b;">Heatnexis B2B RFQ — ${escapeHtml(referenceId)}</h2>`,
+    `<h2 style="margin:0 0 12px;color:#d71920;">HeatNexis B2B RFQ — ${escapeHtml(referenceId)}</h2>`,
     '<table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px;">',
     ...rows.map(
       ([k, v]) =>
@@ -267,7 +267,7 @@ async function sendFeishuWebhook(payload, referenceId, env) {
         template: 'red',
         title: {
           tag: 'plain_text',
-          content: `Heatnexis 新B2B询盘 · ${payload.company} (${payload.market})`,
+          content: `HeatNexis 新B2B询盘 · ${payload.company} (${payload.market})`,
         },
       },
       elements: cardBodyLines,
@@ -307,7 +307,7 @@ async function sendWecomWebhook(payload, referenceId, env) {
     payload.message.length > 900 ? `${payload.message.slice(0, 900)}...` : payload.message;
 
   const content = [
-    `### Heatnexis 新 B2B 询盘通知 (${referenceId})`,
+    `### HeatNexis 新 B2B 询盘通知 (${referenceId})`,
     `> **公司名称**: ${payload.company}`,
     `> **联系人**: ${payload.name} | **市场**: ${payload.market}`,
     `> **邮箱**: ${payload.email}`,
@@ -346,7 +346,7 @@ async function sendServerChanWechat(payload, referenceId, env) {
   const apiBase = (cleanUrl(env.SERVERCHAN_API_BASE) || 'https://sctapi.ftqq.com').replace(/\/$/, '');
   const endpoint = `${apiBase}/${encodeURIComponent(sendKey)}.send`;
 
-  const title = cleanLine(`Heatnexis 新询盘: ${payload.company} (${payload.market})`, 100);
+  const title = cleanLine(`HeatNexis 新询盘: ${payload.company} (${payload.market})`, 100);
   const desp = [
     ...buildSummaryLines(payload, referenceId).map((line) =>
       line.startsWith('- ') ? line : line ? `- ${line}` : '',
@@ -470,7 +470,7 @@ export async function handleInquiryRequest(request, env = {}) {
       referenceId,
       deliveredChannels,
       failedChannels,
-      message: 'Your B2B inquiry has been received by the Heatnexis desk.',
+      message: 'Your B2B inquiry has been received by the HeatNexis desk.',
     });
   }
 

@@ -142,6 +142,16 @@ The BEOK Controls B2B smart thermostat website has been rebuilt from the ground 
   - `pnpm build`: **88 / 88** static pages built cleanly.
   - `pnpm test` (`BASE_URL=http://127.0.0.1:3199`): **45 / 45 passed** across `desktop`, `tablet`, and `mobile` (verifying both `503` unconfigured draft mode and mocked `200` live confirmation + `502` fallback UI behavior).
 
+## Official HeatNexis Brand Card Identity Refresh (`Shanghai HeatNexis Industrial Co., Ltd.`)
+- **Logo & Favicon Extraction**: Extracted crisp transparent flame logos from the user's official brand card with inverse white-background alpha matting (zero white halo on dark surfaces): `public/images/brand/heatnexis-logo.png` (`900×248` for white mobile header), `public/images/brand/heatnexis-logo-light.png` (`900×248` white "Heat" + crimson flame/"Nexis" for dark desktop header & footer), `public/images/brand/heatnexis-icon.png` (`256×256`), `src/app/favicon.ico`, `src/app/icon.png` (`64×64`), and `src/app/apple-icon.png` (`180×180`).
+- **Color Palette & Brand Casing**: Aligned primary crimson token `--color-primary` in `src/styles/tokens.css`, all translucent `rgba(215, 25, 32, ...)` accents in `src/styles/globals.css`, and email header `#d71920` in `worker/inquiry.mjs` to `#D71920`, and standardized visible brand casing `Heatnexis` -> `HeatNexis` across `src/`, `worker/`, `tests/`, `docs/`, and `.env.example`.
+- **Corporate Entity, Official Domain & Slogan**: Populated `Shanghai HeatNexis Industrial Co., Ltd.` / `上海赫耐思实业有限公司`, `www.heatnexis.com` (`https://www.heatnexis.com`), and `Smart Heating, Better Living` across `src/config/site.ts`, `src/app/layout.tsx`, `src/app/[[...slug]]/page.tsx` (`Organization` JSON-LD), Hero & Home Company Introduction (`catalog.ts`, `HomeSections.tsx`), `/about` & `/contact` (`CompanySections.tsx`), `Footer.tsx`, and legal pages (`pages.ts`, `Site.tsx`).
+- **Verification**:
+  - `node --test tests/inquiry-delivery.test.mjs`: **6 / 6 passed**.
+  - `pnpm typecheck`: 0 errors; `pnpm lint`: 0 warnings, 0 errors; `pnpm build`: **88 / 88** static pages.
+  - `pnpm test` (`SKIP_ENV_FILE=1`, `BASE_URL=http://127.0.0.1:3199`): **45 / 45 passed** across `desktop`, `tablet`, and `mobile`.
+  - Visual screenshot audit (`reference/comparison/brand-update/{home-top,footer,about,contact,home-mobile-top}.png`): confirmed crisp flame logo rendering on both dark `#0B0F17` and light `#FFFFFF` headers/footer, harmonized `#D71920` crimson accents, and clean entity/slogan typography.
+
 ## Active Local Server & Remaining External Blockers
 - Scoped Git commits created on branch `prod`, preserving all unrelated deletions outside the new implementation scope.
 - Fresh production server live on `http://localhost:3000/`.

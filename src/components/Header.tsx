@@ -131,11 +131,11 @@ export function Header() {
         }}
       >
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Heatnexis home" onClick={closeNavigation}>
+          <Link className="brand" href="/" aria-label="HeatNexis home" onClick={closeNavigation}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/brand/heatnexis-logo-light.png"
-              alt="Heatnexis"
+              alt="HeatNexis"
               className="brand-logo-img brand-logo-dark-bg"
               width={138}
               height={38}
@@ -429,7 +429,7 @@ export function Header() {
         {search && (
           <div id="header-search-panel" className="search-panel">
             <form action="/search">
-              <label htmlFor="header-search">Search Heatnexis</label>
+              <label htmlFor="header-search">Search HeatNexis</label>
               <div className="search-row">
                 <input
                   ref={searchRef}

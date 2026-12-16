@@ -136,7 +136,7 @@ export function BlogDetailView({ article }: { article: ArticleRecord }) {
               <span>
                 <Calendar size={14} aria-hidden="true" /> {article.date}
               </span>
-              <span>Heatnexis Engineering Editorial</span>
+              <span>HeatNexis Engineering Editorial</span>
               <span>
                 <Clock size={14} aria-hidden="true" /> {readMins} min technical read
               </span>
@@ -195,7 +195,7 @@ export function BlogDetailView({ article }: { article: ArticleRecord }) {
 
       <section className="section-block is-surface">
         <Container>
-          <SectionTitle title="Related Articles" subtitle="Continue reading Heatnexis technical resources." />
+          <SectionTitle title="Related Articles" subtitle="Continue reading HeatNexis technical resources." />
           <div className="inews-grid">
             {related.map((item) => (
               <ArticleCard key={item.slug} article={item} />

@@ -17,7 +17,7 @@ test('navigation, mega menu, mobile drawer and search work cleanly', async ({ pa
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Open search', exact: true }).click();
-  await page.getByLabel('Search Heatnexis').fill('boiler');
+  await page.getByLabel('Search HeatNexis').fill('boiler');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page).toHaveURL(/search\?q=boiler/);
   await expect(page.locator('.search-results li').first()).toBeVisible();
@@ -98,7 +98,7 @@ test('configured live inquiry UI confirms delivery and falls back truthfully on 
           referenceId: 'HN-RFQ-20261209-ABCD',
           deliveredChannels: ['email', 'feishu'],
           failedChannels: [],
-          message: 'Your B2B inquiry has been received by the Heatnexis desk.',
+          message: 'Your B2B inquiry has been received by the HeatNexis desk.',
         }),
       });
     } else {
@@ -328,7 +328,7 @@ test('keyboard menu closes while its trigger remains focused', async ({ page, vi
   await expect(submenu).toBeHidden();
 
   await page.getByRole('button', { name: 'Open search', exact: true }).click();
-  await expect(page.getByLabel('Search Heatnexis')).toBeFocused();
+  await expect(page.getByLabel('Search HeatNexis')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Open search', exact: true })).toBeFocused();
 });

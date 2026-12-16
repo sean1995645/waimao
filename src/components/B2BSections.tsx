@@ -13,7 +13,7 @@ export function B2BCollaborationMatrix({ compact = false }: { compact?: boolean 
       idealFor: 'Regional HVAC Wholesalers, Plumbing Supply Chains & Project Contractors',
       points: [
         'Sample evaluation kits across all 7 heating control categories',
-        'Standard Heatnexis or neutral export carton packaging',
+        'Standard HeatNexis or neutral export carton packaging',
         'Model-matched wiring schematics & installer quick-start guides',
         'Target regional voltage, relay output & NTC sensor matching',
       ],

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ChevronDown, Globe, Mail, MessageSquare, Share2 } from 'lucide-react';
+import { site } from '@/config/site';
 import { navigation } from '@/data/catalog';
 import { Container } from './LayoutPrimitives';
 
@@ -15,45 +16,54 @@ export function Footer() {
       <Container>
         <div className="footer-grid">
           <div className="footer-contact-col">
-            <Link href="/" aria-label="Heatnexis home">
+            <Link href="/" aria-label="HeatNexis home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/brand/heatnexis-logo-light.png"
-                alt="Heatnexis"
+                alt="HeatNexis"
                 className="footer-logo-img"
                 width={124}
                 height={34}
                 decoding="async"
               />
             </Link>
+            <p className="footer-slogan">{site.slogan}</p>
             <div>
-              <strong>Brand : </strong>Heatnexis — Heating Control OEM/ODM
+              <strong>Company : </strong>
+              {site.legalNameEn} ({site.legalNameZh})
             </div>
             <div>
-              <strong>Address : </strong>People&apos;s Square, Huangpu District, Shanghai, China
+              <strong>Website : </strong>
+              <a href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer">
+                {site.domain}
+              </a>
+            </div>
+            <div>
+              <strong>Address : </strong>
+              {site.contact.address}
             </div>
             <div>
               <strong>WhatsApp : </strong>
-              <a href="https://wa.me/8617301760334" target="_blank" rel="noopener noreferrer">
-                +86 173 0176 0334
+              <a href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                {site.contact.whatsapp}
               </a>
             </div>
             <div>
               <strong>Email : </strong>
-              <a href="mailto:sean.org.cn@gmail.com">sean.org.cn@gmail.com</a>
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
             </div>
             <div className="footer-qr-row">
               <a
-                href="https://wa.me/8617301760334"
+                href={site.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-qr-box"
-                aria-label="Scan WhatsApp QR code to chat with Heatnexis"
+                aria-label="Scan WhatsApp QR code to chat with HeatNexis"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/brand/whatsapp-qr.png"
-                  alt="Heatnexis WhatsApp QR Code"
+                  alt="HeatNexis WhatsApp QR Code"
                   width={74}
                   height={74}
                   decoding="async"
@@ -61,7 +71,7 @@ export function Footer() {
               </a>
               <div>
                 <div>Scan WhatsApp QR</div>
-                <div>+86 173 0176 0334</div>
+                <div>{site.contact.whatsapp}</div>
                 <Link href="/contact" className="text-link" style={{ marginTop: 4 }}>
                   Request a Quote →
                 </Link>
@@ -105,9 +115,11 @@ export function Footer() {
             <Link href="/sitemap">Site Map</Link>
             <Link href="/legal-notice">Legal Disclaimer</Link>
             <Link href="/privacy">Privacy Policy</Link>
-            <span>Copyright © {new Date().getFullYear()} Heatnexis. All rights reserved.</span>
+            <span>
+              Copyright © {new Date().getFullYear()} {site.legalNameEn} ({site.name}). All rights reserved.
+            </span>
           </div>
-          <div className="footer-socials" aria-label="Heatnexis quick links">
+          <div className="footer-socials" aria-label="HeatNexis quick links">
             <Link href="/contact" aria-label="Contact inquiry">
               <Mail size={14} />
             </Link>

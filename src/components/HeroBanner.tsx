@@ -29,7 +29,7 @@ export function HomeHeroBanner() {
   return (
     <section
       className="home-banner"
-      aria-label="Featured Heatnexis OEM/ODM showcase"
+      aria-label="Featured HeatNexis OEM/ODM showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -99,7 +99,7 @@ export function HomeHeroBanner() {
         </div>
       </div>
 
-      <div className="hero-trust-bar" aria-label="Heatnexis B2B capabilities">
+      <div className="hero-trust-bar" aria-label="HeatNexis B2B capabilities">
         <Container>
           <div className="hero-trust-grid">
             <div className="hero-trust-item">
@@ -178,7 +178,7 @@ export function HeroBanner({ page }: { page: PageRecord }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/products/pro-banner.jpg"
-                alt="Heatnexis Smart Thermostat Lineup"
+                alt="HeatNexis Smart Thermostat Lineup"
                 className="img-cover"
               />
             </div>

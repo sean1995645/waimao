@@ -9,6 +9,7 @@ import {
   Cpu,
   Factory,
   FlaskConical,
+  Globe,
   HeartHandshake,
   Mail,
   MapPin,
@@ -17,6 +18,7 @@ import {
   Target,
   Wrench,
 } from 'lucide-react';
+import { site } from '@/config/site';
 import { B2BCtaBand } from './B2BSections';
 import { InquiryForm } from './InquiryForm';
 import { Container, SectionTitle } from './LayoutPrimitives';
@@ -29,10 +31,22 @@ export function AboutPageView() {
         <Container>
           <div className="split-band">
             <div>
-              <h2 style={{ margin: '0 0 16px' }}>Heatnexis</h2>
+              <h2 style={{ margin: '0 0 10px' }}>HeatNexis</h2>
+              <div className="about-entity-bar">
+                <strong>
+                  {site.legalNameEn} · {site.legalNameZh}
+                </strong>
+                <span>
+                  {site.slogan} ·{' '}
+                  <a href={`https://${site.domain}`} target="_blank" rel="noopener noreferrer" className="text-link">
+                    {site.domain}
+                  </a>
+                </span>
+              </div>
               <p>
-                Heatnexis is the designated smart thermostat and heating control brand for global B2B distributors,
-                wholesalers, HVAC contractors and OEM/ODM private-label partners.
+                HeatNexis is the designated smart thermostat and heating control brand operated by{' '}
+                {site.legalNameEn} ({site.legalNameZh}) for global B2B distributors, wholesalers, HVAC contractors and
+                OEM/ODM private-label partners.
               </p>
               <p>
                 Our product architecture spans gas boiler thermostats, electric underfloor heating thermostats,
@@ -63,7 +77,7 @@ export function AboutPageView() {
             </div>
             <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/about-building.jpg" alt="Heatnexis manufacturing facility" className="img-cover" />
+              <img src="/images/factory/about-building.jpg" alt="HeatNexis manufacturing facility" className="img-cover" />
             </div>
           </div>
         </Container>
@@ -223,7 +237,7 @@ export function AboutPageView() {
             </div>
             <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/env-5.jpg" alt="Heatnexis quality and testing workshop" className="img-cover" decoding="async" />
+              <img src="/images/factory/env-5.jpg" alt="HeatNexis quality and testing workshop" className="img-cover" decoding="async" />
             </div>
           </div>
         </Container>
@@ -395,7 +409,7 @@ export function AdvantagesPageView() {
             </div>
             <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/factory/manufacturing.jpg" alt="Heatnexis PCB testing and soldering" className="img-cover" decoding="async" />
+              <img src="/images/factory/manufacturing.jpg" alt="HeatNexis PCB testing and soldering" className="img-cover" decoding="async" />
             </div>
           </div>
         </Container>
@@ -412,7 +426,7 @@ export function JoinUsPageView() {
       <section className="section-block">
         <Container>
           <SectionTitle
-            title="Collaborate & Grow With Heatnexis"
+            title="Collaborate & Grow With HeatNexis"
             subtitle="Explore engineering and global B2B collaboration opportunities."
           />
           <div className="rd-grid">
@@ -457,7 +471,7 @@ export function JoinUsPageView() {
 
       <B2BCtaBand
         kicker="GLOBAL CHANNEL PARTNERSHIPS"
-        title="Become an Authorized Heatnexis Distributor or OEM Partner"
+        title="Become an Authorized HeatNexis Distributor or OEM Partner"
         description="Connect with our Shanghai international B2B desk to discuss regional wholesale territories, sample evaluation or private-label programs."
       />
     </>
@@ -471,11 +485,28 @@ export function ContactPageView() {
         <Container>
           <div className="contact-top-grid">
             <div>
-              <h2 style={{ margin: '0 0 12px' }}>Heatnexis — Global B2B Desk</h2>
+              <h2 style={{ margin: '0 0 6px' }}>HeatNexis — Global B2B Desk</h2>
+              <p className="contact-entity-lead">
+                {site.legalNameEn} ({site.legalNameZh}) · {site.slogan}
+              </p>
               <p style={{ margin: 0 }}>
                 Share your heating application, target regional market, product category or OEM/ODM customization scope.
               </p>
               <ul className="contact-info-list">
+                <li>
+                  <Globe size={18} aria-hidden="true" />
+                  <span>
+                    <strong>Official Website:</strong>{' '}
+                    <a
+                      href={`https://${site.domain}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      {site.domain}
+                    </a>
+                  </span>
+                </li>
                 <li>
                   <Phone size={18} aria-hidden="true" />
                   <span>
@@ -528,7 +559,7 @@ export function ContactPageView() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/brand/whatsapp-qr.png"
-                    alt="Heatnexis WhatsApp QR Code"
+                    alt="HeatNexis WhatsApp QR Code"
                     width={96}
                     height={96}
                     style={{ borderRadius: 6, background: '#fff', border: '1px solid var(--color-border)' }}
@@ -565,7 +596,7 @@ export function ContactPageView() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/factory/contact-map.jpg"
-                alt="Heatnexis Shanghai Office — People's Square, Huangpu District, Shanghai map"
+                alt="HeatNexis Shanghai Office — People's Square, Huangpu District, Shanghai map"
                 className="img-cover"
               />
             </a>

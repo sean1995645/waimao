@@ -15,7 +15,7 @@ import type {
 export const heroSlides: HeroSlide[] = [
   {
     id: 'slide-1',
-    eyebrow: 'OEM/ODM Smart Thermostat Manufacturer for Global B2B Partners',
+    eyebrow: 'HEATNEXIS · SMART HEATING, BETTER LIVING',
     headline: 'Direct-Factory Smart Thermostat OEM & ODM Engineering',
     subtitle:
       'WiFi & programmable room thermostats, smart radiator valves, thermal actuators and wiring centres built for global HVAC brands and distributors.',
@@ -61,7 +61,7 @@ export const categories: ProductCategory[] = [
     shortName: 'Gas Boiler',
     application: 'Boiler heating',
     summary:
-      'Heatnexis gas boiler thermostats are designed for wall-hung boilers and central heating systems, supporting programmable scheduling, dry-contact relay control and wireless receiver pairings.',
+      'HeatNexis gas boiler thermostats are designed for wall-hung boilers and central heating systems, supporting programmable scheduling, dry-contact relay control and wireless receiver pairings.',
     icon: 'boiler',
   },
   {
@@ -155,7 +155,7 @@ export const products: ProductRecord[] = [
     capabilities: ['WiFi App', 'Dry Contact', '7-Day Schedule'],
     status: 'OEM/ODM Configurable Series — Request datasheet, sample availability and regional pricing via RFQ',
     description:
-      'Discuss wall-hung gas boiler thermostat projects featuring connected app control and weekly temperature scheduling. Final electrical ratings, wiring diagrams and compliance documentation must be confirmed against approved Heatnexis specifications.',
+      'Discuss wall-hung gas boiler thermostat projects featuring connected app control and weekly temperature scheduling. Final electrical ratings, wiring diagrams and compliance documentation must be confirmed against approved HeatNexis specifications.',
     specifications: pendingSpecs('Gas Boiler Thermostats'),
   },
   {
@@ -625,7 +625,7 @@ export const odmCases: OdmCaseRecord[] = services.flatMap((svc) =>
     serviceName: svc.name,
     variant: ex.variant,
     image: ex.image,
-    summary: `Reference ODM engineering architecture under Heatnexis ${svc.name}: ${ex.subtitle}. Commercial electrical ratings, mechanical drawings and compliance test scope are tailored to your signed project specification.`,
+    summary: `Reference ODM engineering architecture under HeatNexis ${svc.name}: ${ex.subtitle}. Commercial electrical ratings, mechanical drawings and compliance test scope are tailored to your signed project specification.`,
     scopePoints: [
       {
         label: 'Architecture & Heating Interface',
@@ -739,7 +739,7 @@ export const solutions: SolutionRecord[] = [
     summary:
       'One-stop OEM/ODM customization services including ID design, PCB development, APP integration, prototyping and mass production for smart thermostat projects.',
     description:
-      'Partner with Heatnexis to build private-label or fully bespoke heating control products from initial specification brief through engineering validation and commercial launch.',
+      'Partner with HeatNexis to build private-label or fully bespoke heating control products from initial specification brief through engineering validation and commercial launch.',
     icon: 'wrench',
     image: '/images/solutions/oem-odm.jpg',
     requirements: [
@@ -902,7 +902,7 @@ export const faqs: FaqItem[] = [
     category: 'OEM & ODM',
     question: 'Are you a thermostat manufacturer supporting OEM and ODM customization?',
     answer:
-      'Heatnexis is structured as a B2B thermostat and heating control partner for distributors, HVAC contractors and brand owners. Prepare your product requirements, target market and customization brief so our team can confirm exact OEM/ODM engineering scope.',
+      'HeatNexis is structured as a B2B thermostat and heating control partner for distributors, HVAC contractors and brand owners. Prepare your product requirements, target market and customization brief so our team can confirm exact OEM/ODM engineering scope.',
   },
   {
     category: 'OEM & ODM',
@@ -960,7 +960,7 @@ export const downloads: DownloadItem[] = [
     id: 'dl-electric-floor',
     title: 'Electric Underfloor Heating Thermostat — Technical Datasheet',
     category: 'Electric Underfloor Heating Thermostats',
-    languages: 'English · Supplied via Heatnexis Technical Desk',
+    languages: 'English · Supplied via HeatNexis Technical Desk',
     type: 'Datasheet',
   },
   {
@@ -981,7 +981,7 @@ export const downloads: DownloadItem[] = [
     id: 'dl-actuator',
     title: 'Electro-Thermal Manifold Actuator — Specification Sheet',
     category: 'Thermal Actuators',
-    languages: 'English · Supplied via Heatnexis Technical Desk',
+    languages: 'English · Supplied via HeatNexis Technical Desk',
     type: 'Datasheet',
   },
   {
@@ -1092,7 +1092,7 @@ export const navigation: NavItem[] = [
     name: 'Products',
     href: '/products',
     previewSummary:
-      'Explore Heatnexis heating control categories spanning boiler, underfloor, radiator valve, manifold actuator and multi-zone smart controllers.',
+      'Explore HeatNexis heating control categories spanning boiler, underfloor, radiator valve, manifold actuator and multi-zone smart controllers.',
     children: categories.map((c) => ({
       name: c.name,
       href: `/products/${c.slug}`,
@@ -1120,7 +1120,7 @@ export const navigation: NavItem[] = [
     children: articleCategories.map((name, i) => ({
       name,
       href: `/blog/category/${i + 1}`,
-      summary: `Read Heatnexis editorial guides in ${name}.`,
+      summary: `Read HeatNexis editorial guides in ${name}.`,
     })),
   },
   {
@@ -1139,9 +1139,9 @@ export const navigation: NavItem[] = [
     name: 'About Us',
     href: '/about',
     previewSummary:
-      'Learn about Heatnexis brand positioning, engineering workflow advantages, career inquiries and global B2B contact channels.',
+      'Learn about HeatNexis brand positioning, engineering workflow advantages, career inquiries and global B2B contact channels.',
     children: [
-      { name: 'Company Introduction', href: '/about', summary: 'Overview of Heatnexis heating control mission and brand scope.' },
+      { name: 'Company Introduction', href: '/about', summary: 'Overview of HeatNexis heating control mission and brand scope.' },
       { name: 'Our Advantages', href: '/about/advantages', summary: 'R&D engineering workflow, quality assurance pillars and OEM support.' },
       { name: 'Join Us', href: '/about/join-us', summary: 'Team culture and future talent opportunities.' },
       { name: 'Contact Us', href: '/contact', summary: 'Prepare a B2B sourcing or OEM/ODM project inquiry.' },

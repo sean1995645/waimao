@@ -60,7 +60,7 @@ export function SolutionsIndexView() {
       <B2BCtaBand
         kicker="APPLICATIONS ENGINEERING"
         title="Planning a Boiler, Underfloor or Multi-Zone Heating Project?"
-        description="Send our applications engineering desk your heat source, manifold layout and zone count for matched Heatnexis product recommendations."
+        description="Send our applications engineering desk your heat source, manifold layout and zone count for matched HeatNexis product recommendations."
       />
     </>
   );
@@ -125,7 +125,7 @@ export function SolutionDetailView({ solution }: { solution: SolutionRecord }) {
         <Container>
           <SectionTitle
             title="Recommended Product Lines"
-            subtitle="Heatnexis product families aligned with this heating application scenario."
+            subtitle="HeatNexis product families aligned with this heating application scenario."
           />
           <div className="product-grid">
             {matchedProducts.map((p) => (

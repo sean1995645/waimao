@@ -47,13 +47,13 @@ export const pages: PageRecord[] = [
     '/',
     'Smart Thermostat Manufacturer & OEM/ODM Solutions',
     'home',
-    'Heatnexis: professional smart thermostat and heating control OEM/ODM solutions for global distributors, HVAC contractors and brand partners.',
+    'HeatNexis: professional smart thermostat and heating control OEM/ODM solutions for global distributors, HVAC contractors and brand partners.',
   ),
   page(
     '/products',
     'Products',
     'catalog',
-    'Explore Heatnexis gas boiler thermostats, underfloor heating thermostats, smart radiator valves, thermal actuators, wiring centres and smart controllers.',
+    'Explore HeatNexis gas boiler thermostats, underfloor heating thermostats, smart radiator valves, thermal actuators, wiring centres and smart controllers.',
   ),
   ...categories.map((c) =>
     page(`/products/${c.slug}`, c.name, 'catalog', c.summary, c.slug, { label: 'Products', href: '/products' }),
@@ -69,7 +69,7 @@ export const pages: PageRecord[] = [
     '/tailor-made-solution',
     'Tailor-Made Solution',
     'services',
-    'From ID design, PCB development, software integration to verification, Heatnexis structures end-to-end OEM/ODM thermostat programs.',
+    'From ID design, PCB development, software integration to verification, HeatNexis structures end-to-end OEM/ODM thermostat programs.',
   ),
   ...services.map((s) =>
     page(`/tailor-made-solution/${s.slug}`, s.name, 'service', s.description, s.slug, {
@@ -81,7 +81,7 @@ export const pages: PageRecord[] = [
     '/odm',
     'ODM Engineering Projects',
     'odm-index',
-    'Explore Heatnexis reference ODM engineering cases across smart home integration, PCB development, mobile apps and structural enclosure design.',
+    'Explore HeatNexis reference ODM engineering cases across smart home integration, PCB development, mobile apps and structural enclosure design.',
     undefined,
     { label: 'Tailor-Made Solution', href: '/tailor-made-solution' },
   ),
@@ -95,7 +95,7 @@ export const pages: PageRecord[] = [
     '/solutions',
     'Solutions',
     'solutions',
-    'Heatnexis provides smart thermostat and heating control solutions for underfloor heating, gas boilers, commercial HVAC and smart home applications.',
+    'HeatNexis provides smart thermostat and heating control solutions for underfloor heating, gas boilers, commercial HVAC and smart home applications.',
   ),
   ...solutions.map((s) =>
     page(`/solutions/${s.slug}`, s.name, 'solution', s.description, s.slug, {
@@ -110,7 +110,7 @@ export const pages: PageRecord[] = [
     'Professional resources covering smart thermostat buying guides, HVAC systems, WiFi/Zigbee technologies and OEM/ODM development insights.',
   ),
   ...articleCategories.map((c, i) =>
-    page(`/blog/category/${i + 1}`, c, 'blog', `Read Heatnexis technical resources in ${c}.`, c, {
+    page(`/blog/category/${i + 1}`, c, 'blog', `Read HeatNexis technical resources in ${c}.`, c, {
       label: 'Blog',
       href: '/blog',
     }),
@@ -136,7 +136,7 @@ export const pages: PageRecord[] = [
     '/support/downloads',
     'Downloads',
     'downloads',
-    'Access structured product manuals, technical datasheets and wiring guide listings for Heatnexis heating devices.',
+    'Access structured product manuals, technical datasheets and wiring guide listings for HeatNexis heating devices.',
     undefined,
     { label: 'Service & Support', href: '/support' },
   ),
@@ -152,15 +152,15 @@ export const pages: PageRecord[] = [
     '/support/terms',
     'Terms of Service',
     'text',
-    'Draft website terms of service pending review by the operating legal entity. No commercial contract is formed by browsing this preview.',
+    'Commercial website terms of service for Shanghai HeatNexis Industrial Co., Ltd. (HeatNexis, www.heatnexis.com). Project orders and OEM/ODM contracts are governed by signed bilateral quotations and agreements.',
     undefined,
     { label: 'Service & Support', href: '/support' },
   ),
   page(
     '/about',
-    'About Heatnexis',
+    'About HeatNexis',
     'about',
-    'Heatnexis is a dedicated smart thermostat and heating control brand platform for global distributors, HVAC contractors and OEM/ODM partners.',
+    'HeatNexis (Shanghai HeatNexis Industrial Co., Ltd.) — Smart Heating, Better Living. Dedicated smart thermostat and heating control brand platform for global distributors, HVAC contractors and OEM/ODM partners.',
   ),
   page(
     '/about/advantages',
@@ -174,7 +174,7 @@ export const pages: PageRecord[] = [
     '/about/join-us',
     'Join Us',
     'join',
-    'Explore engineering and international B2B collaboration opportunities with Heatnexis.',
+    'Explore engineering and international B2B collaboration opportunities with HeatNexis.',
     undefined,
     { label: 'About Us', href: '/about' },
   ),
@@ -190,24 +190,24 @@ export const pages: PageRecord[] = [
     '/search',
     'Search',
     'search',
-    'Search Heatnexis thermostats, heating control solutions, OEM/ODM services and technical articles.',
+    'Search HeatNexis thermostats, heating control solutions, OEM/ODM services and technical articles.',
   ),
   page(
     '/privacy',
     'Privacy Policy',
     'text',
-    'Development preview notice: this site does not transmit inquiry form data over the network. Final data controller details and approved privacy policy are pending before public launch.',
+    'B2B inquiry privacy notice for Shanghai HeatNexis Industrial Co., Ltd. (www.heatnexis.com). Submitted company and project contact details are used solely to respond to B2B quotation, sample and OEM/ODM requests.',
   ),
   page(
     '/legal-notice',
     'Legal Notice',
     'text',
-    'Heatnexis is the designated website brand. Approved legal entity name, registered address and statutory disclosures must be finalized prior to commercial launch.',
+    'Official website operated by Shanghai HeatNexis Industrial Co., Ltd. (上海赫耐思实业有限公司) — Brand: HeatNexis · Domain: www.heatnexis.com · Slogan: Smart Heating, Better Living.',
   ),
   page(
     '/sitemap',
     'Website Sitemap',
     'sitemap',
-    'Browse the complete page structure of the Heatnexis smart thermostat and heating control website.',
+    'Browse the complete page structure of the HeatNexis smart thermostat and heating control website.',
   ),
 ];
